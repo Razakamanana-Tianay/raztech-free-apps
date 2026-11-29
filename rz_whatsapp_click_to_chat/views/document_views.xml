@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rz_wa_sale_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.rz.whatsapp</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(action_rz_wa_click)d" type="action" string="WhatsApp" icon="fa-whatsapp"
+                        context="{'active_model': 'sale.order', 'active_id': id}" invisible="state == 'cancel'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="rz_wa_invoice_form" model="ir.ui.view">
+        <field name="name">account.move.form.rz.whatsapp</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(action_rz_wa_click)d" type="action" string="WhatsApp" icon="fa-whatsapp"
+                        context="{'active_model': 'account.move', 'active_id': id}"
+                        invisible="state != 'posted' or move_type not in ('out_invoice', 'out_refund')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="rz_wa_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.rz.whatsapp</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(action_rz_wa_click)d" type="action" class="oe_stat_button" icon="fa-whatsapp"
+                        context="{'active_model': 'res.partner', 'active_id': id}" invisible="not id">
+                    <div class="o_stat_info"><span class="o_stat_text">WhatsApp</span></div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

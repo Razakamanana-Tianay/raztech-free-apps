@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rz_margin_quotation_list" model="ir.ui.view">
+        <field name="name">sale.order.list.rz.margin</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="rz_below_target" column_invisible="True"/>
+                <field name="rz_margin_pct" widget="badge" decoration-danger="rz_below_target"
+                       decoration-success="not rz_below_target" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="rz_margin_order_list" model="ir.ui.view">
+        <field name="name">sale.order.list.rz.margin.orders</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="rz_below_target" column_invisible="True"/>
+                <field name="rz_margin_pct" widget="badge" decoration-danger="rz_below_target"
+                       decoration-success="not rz_below_target" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="rz_margin_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.rz.margin</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2 mb-0" role="status"
+                     invisible="not rz_below_target or state not in ('draft', 'sent')">
+                    <i class="fa fa-line-chart" title="Margin"/>
+                    <span>Margin <field name="rz_margin_pct" class="fw-bold d-inline" readonly="1"/> % is below
+                        your <field name="rz_target_margin" class="d-inline" readonly="1"/> % target.</span>
+                    <span class="text-muted">Want low-margin deals to wait for a manager before confirmation?</span>
+                    <field name="rz_premium_url" widget="url" readonly="1" text="Margin &amp; Discount Approval"/>
+                    <field name="rz_below_target" invisible="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

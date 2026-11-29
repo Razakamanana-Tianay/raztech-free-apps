@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rz_pdf_bill_wizard_form" model="ir.ui.view">
+        <field name="name">rz.pdf.bill.wizard.form</field>
+        <field name="model">rz.pdf.bill.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Start from a PDF">
+                <div class="text-center border border-2 rounded p-4 mb-3" style="border-style: dashed !important;">
+                    <div class="fw-bold fs-5 mb-1">The supplier's invoice PDF</div>
+                    <div class="text-muted mb-3">The supplier is found from the PDF and the file is attached to the bill.</div>
+                    <field name="pdf" filename="pdf_name" nolabel="1" options="{'accepted_file_extensions': '.pdf'}"/>
+                    <field name="pdf_name" invisible="1"/>
+                </div>
+                <div class="border rounded p-3 bg-light">
+                    <div class="fw-bold mb-1">Still typing the lines by hand?</div>
+                    <div class="text-muted small mb-2">
+                        Smart PDF Import also reads the products, quantities and prices, creates the vendor bill,
+                        purchase order or sales order in one go, imports several PDFs at once and shows the lines next
+                        to the PDF to check them.
+                    </div>
+                    <field name="premium_url" widget="url" readonly="1" text="See Smart PDF Import"/>
+                </div>
+                <field name="move_id" invisible="1"/>
+                <footer>
+                    <button name="action_apply" string="Find the supplier" type="object" class="btn-primary" icon="fa-magic"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rz_pdf_bill" model="ir.actions.act_window">
+        <field name="name">Start from a PDF</field>
+        <field name="res_model">rz.pdf.bill.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_rz_pdf_bill" name="Bill from PDF" action="action_rz_pdf_bill"
+              parent="account.menu_finance_payables" sequence="2"/>
+</odoo>

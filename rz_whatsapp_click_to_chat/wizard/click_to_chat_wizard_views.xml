@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rz_wa_click_wizard_form" model="ir.ui.view">
+        <field name="name">rz.wa.click.wizard.form</field>
+        <field name="model">rz.wa.click.wizard</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <field name="partner_id" readonly="1" options="{'no_open': True}" class="fw-bold fs-5"/>
+                    <field name="phone" placeholder="+33 6 12 34 56 78" class="w-50"/>
+                </div>
+                <field name="message" nolabel="1" class="border rounded p-2" style="min-height: 140px;"/>
+                <div class="border rounded p-3 mt-3 bg-light">
+                    <div class="fw-bold mb-1">Want the customer to confirm with one tap?</div>
+                    <div class="text-muted small mb-2">
+                        This free app opens WhatsApp for you. The premium WhatsApp Cloud API Connector sends from Odoo,
+                        adds Confirm / Decline buttons and the PDF, keeps every reply in an inbox and sends order,
+                        invoice and payment messages automatically.
+                    </div>
+                    <field name="premium_url" widget="url" readonly="1" text="See the WhatsApp Cloud API Connector"/>
+                </div>
+                <field name="res_model" invisible="1"/>
+                <field name="res_id" invisible="1"/>
+                <footer>
+                    <button name="action_open" string="Open WhatsApp" type="object" class="btn-primary" icon="fa-whatsapp"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rz_wa_click" model="ir.actions.act_window">
+        <field name="name">WhatsApp</field>
+        <field name="res_model">rz.wa.click.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
