@@ -1,6 +1,6 @@
 {
     'name': 'PDF Bill Starter: Vendor Bill from Supplier PDF, Supplier Detected Automatically (Free)',
-    'version': '19.0.1.0.0',
+    'version': '18.0.1.0.0',
     'summary': 'Free: drop a supplier invoice PDF on a draft vendor bill, the supplier is found from the PDF text '
                '(name, VAT, e-mail) and the PDF is attached and shown next to the bill. Local, no credits, no AI.',
     'author': 'RazTech',

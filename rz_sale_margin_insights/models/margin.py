@@ -1,7 +1,7 @@
 # © 2025 RazTech — License LGPL-3
 from odoo import api, fields, models
 
-PREMIUM_URL = 'https://apps.odoo.com/apps/modules/19.0/sale_profit_guardian'
+PREMIUM_URL = 'https://apps.odoo.com/apps/modules/18.0/sale_profit_guardian'
 
 
 class ResCompany(models.Model):

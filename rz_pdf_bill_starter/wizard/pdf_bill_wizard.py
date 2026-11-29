@@ -13,7 +13,7 @@ try:
 except ImportError:
     pdfplumber = None
 
-PREMIUM_URL = 'https://apps.odoo.com/apps/modules/19.0/smart_ocr_document_parser'
+PREMIUM_URL = 'https://apps.odoo.com/apps/modules/18.0/smart_ocr_document_parser'
 
 
 def _normalize(text):
