@@ -1,5 +1,5 @@
 {
-    'name': 'WhatsApp Click to Chat: Send Quotations, Invoices & Contacts via WhatsApp (Free)',
+    'name': 'WhatsApp Click to Chat | WhatsApp Button on Quotations, Invoices & Contacts (Free)',
     'version': '17.0.1.0.0',
     'summary': 'Free WhatsApp button on quotations, sales orders, invoices and contacts: opens WhatsApp (phone or WhatsApp Web) with a ready message and the document link. No API, no Meta account, no setup.',
     'author': 'RazTech',
