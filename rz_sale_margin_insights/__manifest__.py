@@ -1,7 +1,7 @@
 {
-    'name': 'Sale Margin Insights: Margin % on Quotations, Low-Margin Alert & Margin Analysis (Free)',
+    'name': 'Sale Margin | Margin % on Quotations, Low-Margin Alert & Margin Analysis (Free)',
     'version': '19.0.1.0.0',
-    'summary': 'Free: margin % column on quotations and sales orders, red when below your target margin, a low-margin warning on the order, and a margin analysis by salesperson, customer and product.',
+    'summary': 'Free sale margin tools: margin % column on quotations and sales orders, red when below your target margin, a low-margin warning on the order, and a margin analysis by salesperson, customer and product.',
     'author': 'RazTech',
     'support': 'tianay.razakamanana.mu@gmail.com',
     'category': 'Sales/Sales',
