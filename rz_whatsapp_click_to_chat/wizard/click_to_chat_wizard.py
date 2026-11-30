@@ -7,7 +7,7 @@ from markupsafe import Markup
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
-PREMIUM_URL = 'https://apps.odoo.com/apps/modules/19.0/auto_whatsapp_integration'
+PREMIUM_URL = 'https://apps.odoo.com/apps/modules/20.0/auto_whatsapp_integration'
 
 
 def _digits(number):

@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="%(action_rz_pdf_bill)d" type="action" string="Start from a PDF" icon="fa-file-pdf-o"
+                <button name="%(action_rz_pdf_bill)d" type="action" string="Start from a PDF" icon="picture_as_pdf"
                         context="{'default_move_id': id}"
                         invisible="state != 'draft' or move_type not in ('in_invoice', 'in_refund')"/>
             </xpath>

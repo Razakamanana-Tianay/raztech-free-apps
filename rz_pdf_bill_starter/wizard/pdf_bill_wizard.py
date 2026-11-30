@@ -1,5 +1,4 @@
 # © 2025 RazTech — License LGPL-3
-import base64
 import io
 import unicodedata
 
@@ -13,7 +12,7 @@ try:
 except ImportError:
     pdfplumber = None
 
-PREMIUM_URL = 'https://apps.odoo.com/apps/modules/19.0/smart_ocr_document_parser'
+PREMIUM_URL = 'https://apps.odoo.com/apps/modules/20.0/smart_ocr_document_parser'
 
 
 def _normalize(text):
@@ -34,7 +33,7 @@ class PdfBillWizard(models.TransientModel):
         if not pdfplumber:
             raise UserError(_("The Python library 'pdfplumber' is missing. Ask your administrator: pip install pdfplumber"))
         try:
-            with pdfplumber.open(io.BytesIO(base64.b64decode(self.pdf))) as doc:
+            with pdfplumber.open(io.BytesIO(self.pdf.content)) as doc:
                 text = '\n'.join(page.extract_text() or '' for page in doc.pages)
         except Exception as e:
             raise UserError(_("This file could not be read as a PDF (%s).", e)) from e
@@ -69,7 +68,7 @@ class PdfBillWizard(models.TransientModel):
             move = self.env['account.move'].create({'move_type': 'in_invoice'})
         name = self.pdf_name or 'supplier-invoice.pdf'
         attachment = self.env['ir.attachment'].create({
-            'name': name, 'datas': self.pdf, 'mimetype': 'application/pdf',
+            'name': name, 'raw': self.pdf, 'mimetype': 'application/pdf',
             'res_model': 'account.move', 'res_id': move.id,
         })
         move.partner_id = supplier

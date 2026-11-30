@@ -22,7 +22,7 @@
                 <field name="res_model" invisible="1"/>
                 <field name="res_id" invisible="1"/>
                 <footer>
-                    <button name="action_open" string="Open WhatsApp" type="object" class="btn-primary" icon="fa-whatsapp"/>
+                    <button name="action_open" string="Open WhatsApp" type="object" class="btn-primary" icon="oi_whatsapp"/>
                     <button string="Cancel" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>

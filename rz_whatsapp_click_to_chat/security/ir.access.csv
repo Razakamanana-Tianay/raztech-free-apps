@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_rz_wa_click_wizard,rz.wa.click.wizard,rz.wa.click.wizard,base.group_user,crud,

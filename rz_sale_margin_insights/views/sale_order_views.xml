@@ -34,7 +34,7 @@
             <xpath expr="//sheet" position="before">
                 <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2 mb-0" role="status"
                      invisible="not rz_below_target or state not in ('draft', 'sent')">
-                    <i class="fa fa-line-chart" title="Margin"/>
+                    <i class="oi" data-icon="show_chart" title="Margin"/>
                     <span>Margin <field name="rz_margin_pct" class="fw-bold d-inline" readonly="1"/> % is below
                         your <field name="rz_target_margin" class="d-inline" readonly="1"/> % target.</span>
                     <span class="text-muted">Want low-margin deals to wait for a manager before confirmation?</span>

@@ -19,7 +19,7 @@ def make_pdf(lines):
     for i, line in enumerate(lines):
         c.drawString(40, 800 - 18 * i, line)
     c.save()
-    return base64.b64encode(buf.getvalue())
+    return base64.b64encode(buf.getvalue()).decode()
 
 
 @tagged('post_install', '-at_install')
@@ -63,7 +63,7 @@ class TestPdfBillStarter(HttpCase):
         c.showPage()
         c.save()
         wizard = self.env['rz.pdf.bill.wizard'].create(
-            {'move_id': self.bill.id, 'pdf': base64.b64encode(blank.getvalue())})
+            {'move_id': self.bill.id, 'pdf': base64.b64encode(blank.getvalue()).decode()})
         with self.assertRaisesRegex(UserError, 'scan'):
             wizard.action_apply()
 

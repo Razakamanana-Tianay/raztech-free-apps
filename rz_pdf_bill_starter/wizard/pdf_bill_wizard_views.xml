@@ -22,7 +22,7 @@
                 </div>
                 <field name="move_id" invisible="1"/>
                 <footer>
-                    <button name="action_apply" string="Find the supplier" type="object" class="btn-primary" icon="fa-magic"/>
+                    <button name="action_apply" string="Find the supplier" type="object" class="btn-primary" icon="wand_stars"/>
                     <button string="Cancel" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>

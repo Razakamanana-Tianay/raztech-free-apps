@@ -1,11 +1,11 @@
-# RazTech free apps for Odoo 19.0
+# RazTech free apps for Odoo 20.0
 
 Free companion apps (LGPL-3), one folder per module:
 
 | Module | What it does | Premium app |
 |---|---|---|
-| `rz_whatsapp_click_to_chat` | WhatsApp button on quotations, invoices and contacts: opens WhatsApp with a ready message and the document link | [WhatsApp Cloud API Connector](https://apps.odoo.com/apps/modules/19.0/auto_whatsapp_integration) |
-| `rz_sale_margin_insights` | Margin % column, low-margin warning and margin analysis | [Sales Margin & Discount Approval](https://apps.odoo.com/apps/modules/19.0/sale_profit_guardian) |
-| `rz_pdf_bill_starter` | Vendor found from the supplier PDF, PDF attached next to the bill (needs `pdfplumber`) | [Smart PDF Import](https://apps.odoo.com/apps/modules/19.0/smart_ocr_document_parser) |
+| `rz_whatsapp_click_to_chat` | WhatsApp button on quotations, invoices and contacts: opens WhatsApp with a ready message and the document link | [WhatsApp Cloud API Connector](https://apps.odoo.com/apps/modules/20.0/auto_whatsapp_integration) |
+| `rz_sale_margin_insights` | Margin % column, low-margin warning and margin analysis | [Sales Margin & Discount Approval](https://apps.odoo.com/apps/modules/20.0/sale_profit_guardian) |
+| `rz_pdf_bill_starter` | Vendor found from the supplier PDF, PDF attached next to the bill (needs `pdfplumber`) | [Smart PDF Import](https://apps.odoo.com/apps/modules/20.0/smart_ocr_document_parser) |
 
-Branches: `17.0`, `18.0`, `19.0`. Support: tianay.razakamanana.mu@gmail.com
+Branches: `17.0`, `18.0`, `19.0`, `20.0`. Support: tianay.razakamanana.mu@gmail.com
