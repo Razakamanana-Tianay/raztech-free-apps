@@ -1,0 +1,4 @@
+/* © 2025 RazTech — License LGPL-3. Drop area of the supplier PDF. */
+.o_rz_pdf { padding: 34px 20px; border: 2px dashed #9db8f5; border-radius: 18px; background: #edf3ff; color: #0f1b3d; text-align: center; }
+.o_rz_pdf_title { margin-bottom: 4px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.o_rz_pdf_text { max-width: 46ch; margin: 0 auto 18px; color: #44506e; }

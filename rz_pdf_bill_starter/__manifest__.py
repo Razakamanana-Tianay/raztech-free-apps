@@ -1,7 +1,7 @@
 {
-    'name': 'Vendor Bill from PDF | PDF Bill Starter, Vendor Detected Automatically (Free)',
-    'version': '17.0.1.0.0',
-    'summary': 'Free: drop a supplier invoice PDF, the vendor is found from the name, VAT number or e-mail printed on it, and the PDF is attached and shown next to the bill. Local, no credits, no AI.',
+    'name': 'PDF Vendor Bill Starter',
+    'version': '17.0.1.1.0',
+    'summary': 'Drop a supplier invoice PDF: the vendor is found from the name, VAT number or e-mail printed on it, and the PDF is attached and shown next to the bill. Read on your own server.',
     'author': 'RazTech',
     'support': 'tianay.razakamanana.mu@gmail.com',
     'category': 'Accounting/Accounting',
@@ -12,6 +12,7 @@
         'wizard/pdf_bill_wizard_views.xml',
         'views/account_move_views.xml',
     ],
+    'assets': {'web.assets_backend': ['rz_pdf_bill_starter/static/src/rz.css']},
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': False,

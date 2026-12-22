@@ -7,8 +7,6 @@ from markupsafe import Markup
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
-PREMIUM_URL = 'https://apps.odoo.com/apps/modules/17.0/auto_whatsapp_integration'
-
 
 def _digits(number):
     return re.sub(r'\D', '', number or '')
@@ -24,7 +22,6 @@ class ClickToChatWizard(models.TransientModel):
     phone = fields.Char(string='WhatsApp Number', required=True,
                         help='With the country code, e.g. +33 6 12 34 56 78.')
     message = fields.Text(string='Message', required=True)
-    premium_url = fields.Char(default=PREMIUM_URL, readonly=True)
 
     @api.model
     def default_get(self, fields_list):
