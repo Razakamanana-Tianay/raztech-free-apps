@@ -1,0 +1,110 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rz_sale_margin_insights
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 18:02+0000\n"
+"PO-Revision-Date: 2026-12-22 18:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "% target"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_below_target
+msgid "Below Target Margin"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_margin_pct
+msgid "Margin %"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.actions.act_window,name:rz_sale_margin_insights.action_rz_margin_analysis
+#: model:ir.ui.menu,name:rz_sale_margin_insights.menu_rz_margin_analysis
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_analysis_graph
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_analysis_pivot
+msgid "Margin Analysis"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "Margin below your"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.actions.act_window,help:rz_sale_margin_insights.action_rz_margin_analysis
+msgid ""
+"Margin by salesperson and month. Group by customer, product or product "
+"category from the search bar."
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.actions.act_window,help:rz_sale_margin_insights.action_rz_margin_analysis
+msgid "No confirmed sales yet"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_res_company__rz_target_margin
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_res_config_settings__rz_target_margin
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_sale_order__rz_target_margin
+msgid "Quotations below this margin are shown in red."
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_res_config_settings
+msgid "Quotations below this margin show in red, with a warning on the order."
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_premium_url
+msgid "Rz Premium Url"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "See Margin Discount Approval"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "Should such quotations wait for your approval?"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_res_company__rz_target_margin
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_res_config_settings__rz_target_margin
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_target_margin
+msgid "Target Margin (%)"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_res_config_settings
+msgid "Target margin"
+msgstr ""

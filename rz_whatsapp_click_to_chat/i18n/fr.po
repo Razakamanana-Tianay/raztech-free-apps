@@ -1,0 +1,154 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rz_whatsapp_click_to_chat
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 18:02+0000\n"
+"PO-Revision-Date: 2026-12-22 18:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_partner_form
+msgid "<span class=\"o_stat_text\">WhatsApp</span>"
+msgstr "<span class=\"o_stat_text\">WhatsApp</span>"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
+msgid "Change it if you like. You press send in WhatsApp."
+msgstr "Modifiez-le si vous voulez. L'envoi se fait dans WhatsApp."
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__partner_id
+msgid "Customer"
+msgstr "Client"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid ""
+"Enter the WhatsApp number with its country code, e.g. +33 6 12 34 56 78."
+msgstr ""
+"Saisissez le numéro WhatsApp avec l'indicatif du pays, par exemple +33 6 12 "
+"34 56 78."
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid "Hello %s,"
+msgstr "Bonjour %s,"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid "Hello,"
+msgstr "Bonjour,"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid "Here is your invoice %(name)s (%(amount)s):"
+msgstr "Voici votre facture %(name)s (%(amount)s) :"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid "Here is your quotation %(name)s (%(amount)s):"
+msgstr "Voici votre devis %(name)s (%(amount)s) :"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__message
+msgid "Message"
+msgstr "Message"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
+msgid "Open WhatsApp"
+msgstr "Ouvrir WhatsApp"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model,name:rz_whatsapp_click_to_chat.model_rz_wa_click_wizard
+msgid "Open a WhatsApp chat"
+msgstr "Ouvrir une discussion WhatsApp"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
+msgid "Reply from Odoo: WhatsApp Cloud API Inbox"
+msgstr "Répondre depuis Odoo : WhatsApp Cloud API Inbox"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__res_id
+msgid "Res"
+msgstr "Enregistrement"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__res_model
+msgid "Res Model"
+msgstr "Modèle"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.actions.act_window,name:rz_whatsapp_click_to_chat.action_rz_wa_click
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_invoice_form
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_sale_order_form
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__phone
+msgid "WhatsApp Number"
+msgstr "Numéro WhatsApp"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid "WhatsApp chat opened with"
+msgstr "Discussion WhatsApp ouverte avec"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,help:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__phone
+msgid "With the country code, e.g. +33 6 12 34 56 78."
+msgstr "Avec l'indicatif du pays, par exemple +33 6 12 34 56 78."
