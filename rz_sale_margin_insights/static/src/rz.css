@@ -1,0 +1,11 @@
+/* © 2025 RazTech — License LGPL-3. Low-margin notice on quotations. */
+.o_rz_margin {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin: 0 0 14px; padding: 16px 22px;
+    border: 0; border-radius: 18px; background: #fff1cc; color: #17140c;
+}
+.o_rz_margin .o_field_widget { display: inline; width: auto; margin: 0; color: inherit; }
+.o_rz_margin_pct { font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -.035em; white-space: nowrap; }
+.o_rz_margin_text { flex: 1 1 260px; min-width: 0; line-height: 1.45; }
+.o_rz_margin_title { font-size: 17px; font-weight: 700; }
+.o_rz_margin_more { font-size: 13px; color: #5b5030; }
+.o_rz_margin_more a { color: #17140c; font-weight: 700; text-decoration: underline; }

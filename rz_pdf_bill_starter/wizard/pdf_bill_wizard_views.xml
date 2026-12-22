@@ -5,25 +5,17 @@
         <field name="model">rz.pdf.bill.wizard</field>
         <field name="arch" type="xml">
             <form string="Start from a PDF">
-                <div class="text-center border border-2 rounded p-4 mb-3" style="border-style: dashed !important;">
-                    <div class="fw-bold fs-5 mb-1">The supplier's invoice PDF</div>
-                    <div class="text-muted mb-3">The supplier is found from the PDF and the file is attached to the bill.</div>
+                <div class="o_rz_pdf">
+                    <div class="o_rz_pdf_title">Add the supplier's invoice</div>
+                    <div class="o_rz_pdf_text">The vendor is found from the PDF, and the file is attached to the bill.</div>
                     <field name="pdf" filename="pdf_name" nolabel="1" options="{'accepted_file_extensions': '.pdf'}"/>
                     <field name="pdf_name" invisible="1"/>
-                </div>
-                <div class="border rounded p-3 bg-light">
-                    <div class="fw-bold mb-1">Still typing the lines by hand?</div>
-                    <div class="text-muted small mb-2">
-                        Smart PDF Import also reads the products, quantities and prices, creates the vendor bill,
-                        purchase order or sales order in one go, imports several PDFs at once and shows the lines next
-                        to the PDF to check them.
-                    </div>
-                    <field name="premium_url" widget="url" readonly="1" text="See Smart PDF Import"/>
                 </div>
                 <field name="move_id" invisible="1"/>
                 <footer>
                     <button name="action_apply" string="Find the supplier" type="object" class="btn-primary" icon="wand_stars"/>
                     <button string="Cancel" special="cancel" class="btn-secondary"/>
+                    <a role="button" href="https://apps.odoo.com/apps/modules/20.0/smart_ocr_document_parser" target="_blank" class="btn btn-link ms-auto">Fill the lines too: PDF Invoice Import</a>
                 </footer>
             </form>
         </field>

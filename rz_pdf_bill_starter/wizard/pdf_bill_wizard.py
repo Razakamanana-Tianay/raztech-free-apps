@@ -12,8 +12,6 @@ try:
 except ImportError:
     pdfplumber = None
 
-PREMIUM_URL = 'https://apps.odoo.com/apps/modules/20.0/smart_ocr_document_parser'
-
 
 def _normalize(text):
     nfkd = unicodedata.normalize('NFKD', text or '')
@@ -27,7 +25,6 @@ class PdfBillWizard(models.TransientModel):
     move_id = fields.Many2one('account.move', ondelete='cascade', help='Empty: a new vendor bill is created.')
     pdf = fields.Binary(string='Supplier PDF', required=True)
     pdf_name = fields.Char()
-    premium_url = fields.Char(default=PREMIUM_URL, readonly=True)
 
     def _text(self):
         if not pdfplumber:

@@ -25,11 +25,17 @@ class SaleOrder(models.Model):
     rz_target_margin = fields.Float(related='company_id.rz_target_margin')
     rz_premium_url = fields.Char(compute='_compute_rz_margin')
 
+    @api.depends_context('uid')
     @api.depends('margin', 'amount_untaxed', 'company_id.rz_target_margin', 'order_line')
     def _compute_rz_margin(self):
+        # Margin Discount Approval can hide costs from some salespeople: this column follows it
+        hidden = self.env.user.has_group('sale_profit_guardian.group_hide_costs')
         for order in self:
+            order.rz_premium_url = PREMIUM_URL
+            if hidden:
+                order.rz_margin_pct = order.rz_below_target = False
+                continue
             has_lines = bool(order.order_line.filtered(lambda l: not l.display_type))
             pct = (order.margin / order.amount_untaxed * 100) if order.amount_untaxed else 0.0
             order.rz_margin_pct = pct
             order.rz_below_target = has_lines and pct < order.company_id.rz_target_margin
-            order.rz_premium_url = PREMIUM_URL
