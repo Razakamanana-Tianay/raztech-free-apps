@@ -1,0 +1,151 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rz_pdf_bill_starter
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 18:02+0000\n"
+"PO-Revision-Date: 2026-12-22 18:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Add the supplier's invoice"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.ui.menu,name:rz_pdf_bill_starter.menu_rz_pdf_bill
+msgid "Bill from PDF"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,help:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__move_id
+msgid "Empty: a new vendor bill is created."
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Fill the lines too: PDF Invoice Import"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Find the supplier"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__move_id
+msgid "Move"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid ""
+"No text in this PDF: it is probably a scan or a photo. Only PDFs with "
+"selectable text are supported."
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__pdf_name
+msgid "Pdf Name"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model,name:rz_pdf_bill_starter.model_rz_pdf_bill_wizard
+msgid "Start a vendor bill from a PDF"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.actions.act_window,name:rz_pdf_bill_starter.action_rz_pdf_bill
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_move_form
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Start from a PDF"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "Start from a draft vendor bill."
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__pdf
+msgid "Supplier PDF"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "Supplier found in the PDF:"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid ""
+"The Python library 'pdfplumber' is missing. Ask your administrator: pip "
+"install pdfplumber"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid ""
+"The supplier was not found in this PDF. Check that it exists in Contacts as "
+"a company, with the name, VAT number or e-mail printed on the invoice."
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid ""
+"The vendor is found from the PDF, and the file is attached to the bill."
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "This file could not be read as a PDF (%s)."
+msgstr ""

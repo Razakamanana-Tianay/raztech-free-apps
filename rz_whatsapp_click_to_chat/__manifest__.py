@@ -1,7 +1,7 @@
 {
-    'name': 'WhatsApp Click to Chat | WhatsApp Button on Quotations, Invoices & Contacts (Free)',
-    'version': '19.0.1.0.0',
-    'summary': 'Free WhatsApp button on quotations, sales orders, invoices and contacts: opens WhatsApp (phone or WhatsApp Web) with a ready message and the document link. No API, no Meta account, no setup.',
+    'name': 'WhatsApp Click to Chat',
+    'version': '19.0.1.1.0',
+    'summary': 'A WhatsApp button on quotations, sales orders, invoices and contacts. It opens WhatsApp, on the phone or on the web, with a ready message and the link to the document. No API and no Meta account.',
     'author': 'RazTech',
     'support': 'tianay.razakamanana.mu@gmail.com',
     'category': 'Sales/Sales',
@@ -11,6 +11,7 @@
         'wizard/click_to_chat_wizard_views.xml',
         'views/document_views.xml',
     ],
+    'assets': {'web.assets_backend': ['rz_whatsapp_click_to_chat/static/src/rz.css']},
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': False,

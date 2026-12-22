@@ -73,7 +73,7 @@ class TestPdfBillStarter(HttpCase):
             """
             const t = setInterval(() => {
                 const m = document.querySelector('.modal');
-                if (m && m.textContent.includes('See Smart PDF Import')) { clearInterval(t); console.log('test successful'); return; }
+                if (m && m.textContent.includes('PDF Invoice Import')) { clearInterval(t); console.log('test successful'); return; }
                 const b = [...document.querySelectorAll('.o_statusbar_buttons button')]
                     .find(x => x.textContent.includes('Start from a PDF'));
                 if (b && !b.disabled && !m) { b.click(); }

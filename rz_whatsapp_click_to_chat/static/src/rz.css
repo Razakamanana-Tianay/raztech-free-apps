@@ -1,0 +1,9 @@
+/* © 2025 RazTech — License LGPL-3. The message is shown as the customer will see it. */
+.o_rz_wa { padding: 22px 18px; border-radius: 18px; background: #e9f1ec; }
+.o_rz_wa_message.o_field_widget { display: block; max-width: 520px; margin: 0 0 0 auto; }
+.o_rz_wa_message textarea, .o_rz_wa_message .o_input {
+    min-height: 170px; padding: 14px 16px !important; border: 0 !important; border-radius: 16px 4px 16px 16px !important;
+    background: #d4f8c8 !important; color: #0d231d !important; font-size: 15px; line-height: 1.5;
+}
+.o_rz_wa_message textarea:focus { box-shadow: 0 0 0 2px #25d366; outline: 0; }
+.o_rz_wa_hint { max-width: 520px; margin: 8px 0 0 auto; font-size: 13px; color: #45574f; }
