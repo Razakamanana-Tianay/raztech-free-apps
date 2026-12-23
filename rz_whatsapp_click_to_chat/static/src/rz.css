@@ -7,3 +7,5 @@
 }
 .o_rz_wa_message textarea:focus { box-shadow: 0 0 0 2px #25d366; outline: 0; }
 .o_rz_wa_hint { max-width: 520px; margin: 8px 0 0 auto; font-size: 13px; color: #45574f; }
+.o_rz_wa_overdue .o_rz_wa_remind { border: 0; border-radius: 10px; background: #25d366; color: #0d231d; font-weight: 700; }
+.o_rz_wa_overdue .o_rz_wa_remind:hover { background: #1fbd5a; color: #0d231d; }

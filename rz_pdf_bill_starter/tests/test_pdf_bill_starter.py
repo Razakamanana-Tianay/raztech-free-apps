@@ -5,6 +5,7 @@ from unittest import skipIf
 
 from odoo.exceptions import UserError
 from odoo.tests import HttpCase, tagged
+from odoo.tools.binary import BinaryBytes
 
 try:
     import pdfplumber  # noqa: F401
@@ -50,6 +51,40 @@ class TestPdfBillStarter(HttpCase):
         bill = self.env['account.move'].browse(action['res_id'])
         self.assertEqual((bill.move_type, bill.state, bill.partner_id), ('in_invoice', 'draft', self.supplier))
         self.assertTrue(bill.message_main_attachment_id)
+
+    def _files(self, *files):
+        return self.env['ir.attachment'].create([
+            {'name': name, 'raw': BinaryBytes(content), 'mimetype': 'application/pdf', 'res_model': 'rz.pdf.bill.wizard'} for name, content in files])
+
+    def test_several_files_at_once(self):
+        other = self.env['res.partner'].create({'name': 'Lumen Lighting', 'is_company': True})
+        first, second = (base64.b64decode(make_pdf(lines)) for lines in (['Nordwood Supplies', 'Invoice 8'], ['Lumen Lighting', 'Invoice 9']))
+        unknown = base64.b64decode(make_pdf(['Somebody Else', 'Invoice 10']))
+        files = self._files(('8.pdf', first), ('9.pdf', second), ('10.pdf', unknown), ('8 again.pdf', first), ('not a pdf.pdf', b'hello'))
+        action = self.env['rz.pdf.bill.wizard'].create({'file_ids': [(6, 0, files.ids)]}).action_apply()
+        self.assertEqual(action['params']['title'], '2 file(s) skipped')
+        self.assertIn('8 again.pdf', action['params']['message'])
+        self.assertIn('not a pdf.pdf', action['params']['message'])
+        bills = self.env['account.move'].search(action['params']['next']['domain']).sorted('id')
+        self.assertEqual([(b.move_type, b.state, b.partner_id, b.message_main_attachment_id.name) for b in bills], [
+            ('in_invoice', 'draft', self.supplier, '8.pdf'), ('in_invoice', 'draft', other, '9.pdf'),
+            ('in_invoice', 'draft', self.env['res.partner'], '10.pdf')], 'an unknown vendor is chosen on the bill, the others go on')
+        self.assertEqual(bills[0].message_main_attachment_id.raw.content, first)
+        self.assertFalse(files.exists(), 'the uploads are not kept twice')
+
+    def test_one_file_opens_its_bill(self):
+        files = self._files(('8.pdf', base64.b64decode(make_pdf(['Nordwood Supplies']))))
+        action = self.env['rz.pdf.bill.wizard'].create({'file_ids': [(6, 0, files.ids)]}).action_apply()
+        self.assertEqual(self.env['account.move'].browse(action['res_id']).partner_id, self.supplier)
+        with self.assertRaises(UserError):
+            self.env['rz.pdf.bill.wizard'].create({'file_ids': [(6, 0, self._files(('x.pdf', b'x')).ids)]}).action_apply()
+        with self.assertRaises(UserError):
+            self.env['rz.pdf.bill.wizard'].create({}).action_apply()
+
+    def test_a_vendor_who_is_a_person(self):
+        self.env['res.partner'].create({'name': 'Marta Lindqvist', 'supplier_rank': 1})
+        self._apply(['Marta Lindqvist, translator', 'Invoice 12'])
+        self.assertEqual(self.bill.partner_id.name, 'Marta Lindqvist')
 
     def test_found_by_vat(self):
         self._apply(['Invoice', 'VAT BE0477472701'])
