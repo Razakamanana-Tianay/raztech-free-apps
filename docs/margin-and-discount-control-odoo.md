@@ -28,11 +28,23 @@ A limit that is too strict stops half the quotations, and everybody learns to ap
 
 ![Margin Check: what a limit would have stopped](img/margin-check-odoo.png)
 
-## 4. Stop them
+## 4. Decide who may get more
+
+One limit for everyone rarely holds: a reseller buys at 25 % off, a new customer should not. Three ways to say it in Odoo:
+
+- **A price list for the group.** Create one with the discount of the resellers and set it on each customer, in **Sales & Purchase > Pricelist**. The price is right from the start, and nobody has to type a discount. In Settings, tick **Pricelists** first.
+- **A customer tag.** Give your resellers the tag Resellers. You can then find them all in one click, and use the same tag for prices, mailings and limits.
+- **A limit per group.** Say how far a salesperson may go for each of them, on top of the price list. Odoo does not do this itself; an approval app does.
+
+Whatever you choose, decide who may put a customer in the group. If every salesperson can, there is no limit.
+
+![One limit for everyone, another for resellers and architects](img/discount-limit-per-customer-odoo.png)
+
+## 5. Stop them
 
 - **A rule everybody follows.** Works in a team of three, not in a team of ten.
 - **A maximum on the price list.** It does not cover a price typed by hand.
-- **An approval step.** The quotation waits, a manager sees the figures and the reason, and decides. [Margin Discount Approval](https://apps.odoo.com/apps/modules/18.0/sale_profit_guardian) does this without Studio, and shows on your own quotations of the last 90 days what each limit would have stopped.
+- **An approval step.** The quotation waits, a manager sees the figures and the reason, and decides. [Margin Discount Approval](https://apps.odoo.com/apps/modules/18.0/sale_profit_guardian) does this without Studio, and shows on your own quotations of the last 90 days what each limit would have stopped, with a limit of its own for resellers or for one customer.
 
 ![A quotation below the limit](img/quotation-below-margin-odoo.png)
 
