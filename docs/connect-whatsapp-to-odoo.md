@@ -36,6 +36,17 @@ The Cloud API is the official service of Meta. A module talks to it directly, or
 
 ![The connection form in Odoo, with its steps](img/connect-whatsapp-cloud-api-odoo.png)
 
+## Let the customer sign and pay from the message
+
+Odoo already has a page for each quotation and invoice, where the customer can sign and pay. WhatsApp only has to open it.
+
+1. In Sales > Configuration > Settings, switch on **Online Signature**, **Online Payment**, or both. Each quotation can have its own choice, and the share to pay before the order is confirmed.
+2. Switch on a payment provider in Invoicing > Configuration > Payment Providers. Without one, the customer can read and sign, not pay.
+3. Check that your Odoo has a public `https` address: the link opens on a phone, outside your network.
+4. Send the link. By hand, click **Preview** on the quotation and copy the address. With the Cloud API, put it under a button: a *call to action* message within 24 hours of the customer's last message, an approved template with a *URL button* after that.
+
+The address has a key in it: whoever has the link can open the document. Send it to the customer only, not in a group.
+
 ### Why it does not work: the usual reasons
 
 - **It stopped after one day.** The token shown on the API Setup page is temporary. Use the token of a system user.
@@ -44,7 +55,7 @@ The Cloud API is the official service of Meta. A module talks to it directly, or
 - **A customer writes and I see no number.** WhatsApp lets people hide their number behind a username. Your module must accept messages without a phone number.
 - **An old version of the API.** Meta removes each version after a while. Check which one your module uses.
 
-Odoo Enterprise has its own WhatsApp app. On Community, or if you want orders read in the messages, quotations confirmed with a tap and a shared team inbox, there is [WhatsApp Cloud API Inbox](https://apps.odoo.com/apps/modules/18.0/auto_whatsapp_integration) (paid once, no broker).
+Odoo Enterprise has its own WhatsApp app. On Community, or if you want orders read in the messages, quotations signed and paid from the chat and a shared team inbox, there is [WhatsApp Cloud API Inbox](https://apps.odoo.com/apps/modules/18.0/auto_whatsapp_integration) (paid once, no broker).
 
 ---
 Next: [remind customers of overdue invoices on WhatsApp](overdue-invoice-reminder-whatsapp-odoo.md) · [All free apps](../README.md)
