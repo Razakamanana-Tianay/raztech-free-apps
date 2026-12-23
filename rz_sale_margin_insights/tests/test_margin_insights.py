@@ -32,6 +32,35 @@ class TestMarginInsights(HttpCase):
         low.invalidate_recordset()
         self.assertFalse(low.rz_below_target)
 
+    def test_lowest_price_reaches_the_target(self):
+        order = self._order(self.cheap)
+        line = order.order_line
+        self.assertEqual((line.rz_lowest_price, line.rz_price_too_low), (106.25, True))
+        line.price_unit = line.rz_lowest_price
+        self.assertFalse(line.rz_price_too_low)
+        self.assertGreaterEqual(round(order.rz_margin_pct, 6), 20)
+        line.discount = 10
+        self.assertEqual((line.rz_lowest_price, line.rz_price_too_low), (118.06, True))
+        line.price_unit = 118.06
+        self.assertGreaterEqual(round(order.rz_margin_pct, 6), 20)
+        line.product_uom_qty = 0
+        self.assertEqual(line.rz_lowest_price, 118.06)
+
+    def test_lowest_price_with_tax_included(self):
+        included = {'price_include_override': 'tax_included'} if 'price_include_override' in self.env['account.tax']._fields else {'price_include': True}
+        tax = self.env['account.tax'].create(dict(included, name='VAT 20 incl', amount=20))
+        self.cheap.taxes_id = tax
+        line = self._order(self.cheap).order_line
+        line.price_unit = 120
+        self.assertAlmostEqual(line.rz_lowest_price, 127.5, 2)
+        line.price_unit = line.rz_lowest_price
+        self.assertGreaterEqual(round(line.order_id.rz_margin_pct, 2), 20)
+
+    def test_no_lowest_price_without_a_cost(self):
+        free = self.env['product.product'].create({'name': 'Advice', 'list_price': 50, 'type': 'service'})
+        line = self._order(free).order_line
+        self.assertEqual((line.rz_lowest_price, line.rz_price_too_low), (0, False))
+
     def test_empty_quotation_is_not_flagged(self):
         empty = self.env['sale.order'].create({'partner_id': self.customer.id})
         self.assertFalse(empty.rz_below_target)

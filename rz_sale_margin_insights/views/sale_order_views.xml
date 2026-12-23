@@ -31,6 +31,11 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list//field[@name='price_unit']" position="after">
+                <field name="rz_price_too_low" column_invisible="True"/>
+                <field name="rz_lowest_price" string="Lowest Price" decoration-danger="rz_price_too_low" decoration-bf="rz_price_too_low"
+                       invisible="not rz_lowest_price" optional="show"/>
+            </xpath>
             <xpath expr="//sheet" position="before">
                 <div class="alert alert-warning o_rz_margin" role="status"
                      invisible="not rz_below_target or state not in ('draft', 'sent')">

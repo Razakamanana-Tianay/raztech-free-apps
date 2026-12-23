@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 18:02+0000\n"
-"PO-Revision-Date: 2026-12-22 18:02+0000\n"
+"POT-Creation-Date: 2026-12-23 03:26+0000\n"
+"PO-Revision-Date: 2026-12-23 03:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -33,6 +33,12 @@ msgstr ""
 #. module: rz_sale_margin_insights
 #: model:ir.model,name:rz_sale_margin_insights.model_res_config_settings
 msgid "Config Settings"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order_line__rz_lowest_price
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "Lowest Price"
 msgstr ""
 
 #. module: rz_sale_margin_insights
@@ -83,8 +89,18 @@ msgid "Rz Premium Url"
 msgstr ""
 
 #. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order_line__rz_price_too_low
+msgid "Rz Price Too Low"
+msgstr ""
+
+#. module: rz_sale_margin_insights
 #: model:ir.model,name:rz_sale_margin_insights.model_sale_order
 msgid "Sales Order"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_sale_order_line
+msgid "Sales Order Line"
 msgstr ""
 
 #. module: rz_sale_margin_insights
@@ -107,4 +123,11 @@ msgstr ""
 #. module: rz_sale_margin_insights
 #: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_res_config_settings
 msgid "Target margin"
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_sale_order_line__rz_lowest_price
+msgid ""
+"The lowest unit price that still reaches your target margin, with the "
+"discount of the line."
 msgstr ""

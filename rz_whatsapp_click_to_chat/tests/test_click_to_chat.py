@@ -1,8 +1,11 @@
 # © 2025 RazTech — License LGPL-3
+from datetime import timedelta
 from urllib.parse import parse_qs, urlparse
 
+from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import HttpCase, tagged
+from odoo.tools.safe_eval import safe_eval
 
 
 @tagged('post_install', '-at_install')
@@ -40,6 +43,49 @@ class TestClickToChat(HttpCase):
         self.assertIn(invoice.name, self._wizard(invoice).message)
         self.assertTrue(self._wizard(self.partner).message.startswith('Hello Sarah Collins'))
 
+    def _invoice(self, due, partner=None, post=True):
+        invoice = self.env['account.move'].create({
+            'move_type': 'out_invoice', 'partner_id': (partner or self.partner).id, 'invoice_date': due, 'invoice_date_due': due,
+            'invoice_line_ids': [(0, 0, {'name': 'Oak table', 'quantity': 1, 'price_unit': 100, 'tax_ids': [(5,)]})]})
+        if post:
+            invoice.action_post()
+        return invoice
+
+    def _overdue(self):
+        """What the menu shows, with the date rule the browser works out."""
+        domain = safe_eval(self.env.ref('rz_whatsapp_click_to_chat.action_rz_wa_overdue').domain,
+                           {'context_today': lambda: fields.Date.context_today(self.partner)})
+        found = self.env['account.move'].search(domain)
+        self.assertEqual(found, self.env['account.move'].search(self.env['account.move']._rz_wa_overdue_domain()))
+        return found
+
+    def test_overdue_invoices(self):
+        today = fields.Date.context_today(self.partner)
+        late, later = self._invoice(today - timedelta(days=40)), self._invoice(today - timedelta(days=5))
+        due_today, draft = self._invoice(today), self._invoice(today - timedelta(days=9), post=False)
+        other = self._invoice(today - timedelta(days=3), self.env['res.partner'].create({'name': 'Tom', 'phone': '+44 7700 900 456'}))
+        found = self._overdue()
+        self.assertTrue(late | later | other <= found)
+        self.assertFalse((due_today | draft) & found)
+        self.assertEqual((late.rz_wa_days_late, late.rz_wa_phone), (40, '+44 7700 900 123'))
+        action = later.action_rz_wa_remind()
+        wizard = self.env['rz.wa.click.wizard'].with_context(**action['context']).create({})
+        self.assertTrue(wizard.message.startswith('Hello Sarah Collins'))
+        for text in (late.name, later.name, 'access_token=', 'past their due date'):
+            self.assertIn(text, wizard.message)
+        self.assertNotIn(other.name, wizard.message)
+        self.assertNotIn(due_today.name, wizard.message)
+        wizard.action_open()
+        self.assertEqual((late | later).mapped('rz_wa_reminded'), [today] * 2, 'both were in the message')
+        self.assertFalse(other.rz_wa_reminded)
+        alone = self.env['rz.wa.click.wizard'].with_context(**other.action_rz_wa_remind()['context']).create({})
+        self.assertIn('was due on', alone.message)
+
+    def test_paid_invoice_leaves_the_list(self):
+        invoice = self._invoice(fields.Date.context_today(self.partner) - timedelta(days=9))
+        self.env['account.payment.register'].with_context(active_model='account.move', active_ids=invoice.ids).create({})._create_payments()
+        self.assertNotIn(invoice, self._overdue())
+
     def test_number_needs_country_code(self):
         wizard = self._wizard(self.order)
         wizard.phone = '1234'
@@ -60,6 +106,23 @@ class TestClickToChat(HttpCase):
                 if (m && m.value.includes('Hello Sarah Collins')) { clearInterval(u); console.log('test successful'); }
             }, 100);
             setTimeout(() => console.error('WhatsApp button or window missing'), 15000);
+            """,
+            login='admin',
+        )
+
+    def test_overdue_list_in_browser(self):
+        self._invoice(fields.Date.context_today(self.partner) - timedelta(days=12))
+        action = self.env.ref('rz_whatsapp_click_to_chat.action_rz_wa_overdue')
+        self.browser_js(
+            f'/web#action={action.id}',
+            """
+            const t = setInterval(() => {
+                const m = document.querySelector('.modal [name=message] textarea');
+                if (m && m.value.includes('A friendly reminder')) { clearInterval(t); console.log('test successful'); return; }
+                const row = [...document.querySelectorAll('.o_rz_wa_overdue .o_data_row')].find(r => r.textContent.includes('Sarah Collins'));
+                if (row && !m) { row.querySelector('.o_rz_wa_remind').click(); }
+            }, 500);
+            setTimeout(() => console.error('overdue list or reminder missing'), 20000);
             """,
             login='admin',
         )
