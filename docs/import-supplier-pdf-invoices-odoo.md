@@ -29,17 +29,20 @@ For the vendor to be found, its name, VAT number or e-mail must be in Odoo as pr
 
 ## Checks worth doing on every bill
 
-Whatever tool you use, these five catch most mistakes:
+Whatever tool you use, these six catch most mistakes:
 
 1. **Does quantity × price give the line total, and do the lines give the untaxed total?** A misread digit shows here.
 2. **Is it already in Odoo?** Same supplier, same number.
 3. **Is it what you ordered?** Compare the prices and quantities with the purchase order.
-4. **Is the bank account the usual one?** A changed account number is the classic invoice fraud. Call the supplier on a number you already had, never on the one printed on the new invoice.
-5. **Is the account right?** Rent, electricity and phone bills have no product: each needs its expense account.
+4. **Did you receive it?** On the purchase order, compare the *Received* and *Billed* columns before you confirm the bill. With the product's control policy set to *On received quantities*, Odoo proposes only what came in.
+5. **Is the bank account the usual one?** A changed account number is the classic invoice fraud. Call the supplier on a number you already had, never on the one printed on the new invoice.
+6. **Is the account right?** Rent, electricity and phone bills have no product: each needs its expense account.
+
+![Bills compared with the goods received, with what is missing](img/bill-not-received-odoo.png)
 
 ![Bills without products, each with its expense account](img/expense-bills-without-product-odoo.png)
 
-[PDF Vendor Bill Import](https://apps.odoo.com/apps/modules/18.0/smart_ocr_document_parser) does these five by itself and stops only the bills that need you. With its add-on [Scanned Invoice OCR](https://apps.odoo.com/apps/modules/18.0/smart_ocr_scan) it reads scans and photos too.
+[PDF Vendor Bill Import](https://apps.odoo.com/apps/modules/18.0/smart_ocr_document_parser) does these six by itself and stops only the bills that need you. A bill that comes before its goods waits, and is created on its own when they arrive. With its add-on [Scanned Invoice OCR](https://apps.odoo.com/apps/modules/18.0/smart_ocr_scan) it reads scans and photos too.
 
 ---
 [All free apps](../README.md)
