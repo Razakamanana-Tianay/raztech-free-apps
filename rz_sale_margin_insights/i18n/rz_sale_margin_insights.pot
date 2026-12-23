@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 03:26+0000\n"
-"PO-Revision-Date: 2026-12-23 03:26+0000\n"
+"POT-Creation-Date: 2026-12-23 05:24+0000\n"
+"PO-Revision-Date: 2026-12-23 05:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -67,6 +67,11 @@ msgid ""
 msgstr ""
 
 #. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_ir_ui_menu
+msgid "Menu"
+msgstr ""
+
+#. module: rz_sale_margin_insights
 #: model_terms:ir.actions.act_window,help:rz_sale_margin_insights.action_rz_margin_analysis
 msgid "No confirmed sales yet"
 msgstr ""
@@ -81,6 +86,11 @@ msgstr ""
 #. module: rz_sale_margin_insights
 #: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_res_config_settings
 msgid "Quotations below this margin show in red, with a warning on the order."
+msgstr ""
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_margin_notice
+msgid "Rz Margin Notice"
 msgstr ""
 
 #. module: rz_sale_margin_insights

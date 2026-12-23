@@ -14,6 +14,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_kanban
+msgid "<i class=\"fa fa-whatsapp me-1\" title=\"WhatsApp\"/>Remind"
+msgstr "<i class=\"fa fa-whatsapp me-1\" title=\"WhatsApp\"/>Relancer"
+
+#. module: rz_whatsapp_click_to_chat
 #: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_partner_form
 msgid "<span class=\"o_stat_text\">WhatsApp</span>"
 msgstr "<span class=\"o_stat_text\">WhatsApp</span>"
@@ -158,6 +163,11 @@ msgid "Last Updated on"
 msgstr "Mis à jour le"
 
 #. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_kanban
+msgid "Last reminder:"
+msgstr "Dernière relance :"
+
+#. module: rz_whatsapp_click_to_chat
 #: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__message
 msgid "Message"
 msgstr "Message"
@@ -275,3 +285,8 @@ msgstr ""
 #: model:ir.model.fields,help:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__phone
 msgid "With the country code, e.g. +33 6 12 34 56 78."
 msgstr "Avec l'indicatif du pays, par exemple +33 6 12 34 56 78."
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_kanban
+msgid "days late"
+msgstr "jours de retard"

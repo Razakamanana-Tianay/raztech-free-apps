@@ -78,8 +78,8 @@ msgstr "Vide : une nouvelle facture fournisseur est créée."
 
 #. module: rz_pdf_bill_starter
 #: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
-msgid "Fill the lines too: PDF Invoice Import"
-msgstr "Remplir aussi les lignes : PDF Invoice Import"
+msgid "Fill the lines too: PDF Vendor Bill Import"
+msgstr "Remplir aussi les lignes : PDF Vendor Bill Import"
 
 #. module: rz_pdf_bill_starter
 #: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
@@ -198,11 +198,12 @@ msgstr ""
 #: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
 msgid ""
 "The supplier was not found in this PDF. Check that it exists in Contacts as "
-"a company or a vendor, with the name, VAT number or e-mail printed on the invoice."
+"a company or a vendor, with the name, VAT number or e-mail printed on the "
+"invoice."
 msgstr ""
 "Le fournisseur n'a pas été trouvé dans ce PDF. Vérifiez qu'il existe dans "
-"Contacts comme société ou fournisseur, avec le nom, le numéro de TVA ou l'e-mail imprimé "
-"sur la facture."
+"Contacts comme société ou fournisseur, avec le nom, le numéro de TVA ou "
+"l'e-mail imprimé sur la facture."
 
 #. module: rz_pdf_bill_starter
 #: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form

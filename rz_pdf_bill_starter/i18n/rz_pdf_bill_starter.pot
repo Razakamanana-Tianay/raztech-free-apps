@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 03:26+0000\n"
-"PO-Revision-Date: 2026-12-23 03:26+0000\n"
+"POT-Creation-Date: 2026-12-23 05:24+0000\n"
+"PO-Revision-Date: 2026-12-23 05:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -80,7 +80,7 @@ msgstr ""
 
 #. module: rz_pdf_bill_starter
 #: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
-msgid "Fill the lines too: PDF Invoice Import"
+msgid "Fill the lines too: PDF Vendor Bill Import"
 msgstr ""
 
 #. module: rz_pdf_bill_starter
@@ -192,7 +192,8 @@ msgstr ""
 #: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
 msgid ""
 "The supplier was not found in this PDF. Check that it exists in Contacts as "
-"a company or a vendor, with the name, VAT number or e-mail printed on the invoice."
+"a company or a vendor, with the name, VAT number or e-mail printed on the "
+"invoice."
 msgstr ""
 
 #. module: rz_pdf_bill_starter
