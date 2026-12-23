@@ -2,3 +2,7 @@
 .o_rz_pdf { padding: 34px 20px; border: 2px dashed #9db8f5; border-radius: 18px; background: #edf3ff; color: #0f1b3d; text-align: center; }
 .o_rz_pdf_title { margin-bottom: 4px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
 .o_rz_pdf_text { max-width: 46ch; margin: 0 auto 18px; color: #44506e; }
+.o_rz_pdf .o_field_many2many_binary { display: inline-block; text-align: left; }
+.o_rz_pdf .o_field_many2many_binary .oe_attachment_upload, .o_rz_pdf .o_field_many2many_binary .o_attach { padding: 9px 20px; border-radius: 12px; background: #0f1b3d; color: #fff; font-weight: 700; }
+.o_rz_pdf .o_field_many2many_binary .o_attachment { width: 340px; max-width: 100%; padding: 0; }
+.o_rz_pdf .o_field_many2many_binary .oe_add, .o_rz_pdf .o_field_many2many_binary .o_attach { margin-top: 10px; }

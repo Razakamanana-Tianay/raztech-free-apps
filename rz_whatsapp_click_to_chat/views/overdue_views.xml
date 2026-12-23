@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rz_wa_overdue_list" model="ir.ui.view">
+        <field name="name">account.move.list.rz.wa.overdue</field>
+        <field name="model">account.move</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Overdue Invoices" create="false" edit="false" default_order="invoice_date_due" class="o_rz_wa_overdue">
+                <field name="partner_id" string="Customer"/>
+                <field name="name" string="Invoice"/>
+                <field name="invoice_date_due" string="Due Date"/>
+                <field name="rz_wa_days_late" decoration-danger="rz_wa_days_late &gt; 30" decoration-bf="rz_wa_days_late &gt; 30"/>
+                <field name="amount_residual_signed" string="Still to Pay" sum="Total"/>
+                <field name="company_currency_id" column_invisible="True"/>
+                <field name="rz_wa_phone" width="160px"/>
+                <field name="rz_wa_reminded" width="112px"/>
+                <button name="action_rz_wa_remind" string="Remind" type="object" icon="fa-whatsapp" class="btn-success o_rz_wa_remind"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rz_wa_overdue_search" model="ir.ui.view">
+        <field name="name">account.move.search.rz.wa.overdue</field>
+        <field name="model">account.move</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Overdue Invoices">
+                <field name="partner_id" operator="child_of"/>
+                <field name="name"/>
+                <filter name="never" string="Never Reminded" domain="[('rz_wa_reminded', '=', False)]"/>
+                <filter name="mine" string="My Invoices" domain="[('invoice_user_id', '=', uid)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_rz_wa_overdue" model="ir.actions.act_window">
+        <field name="name">Overdue Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial')),
+            ('invoice_date_due', '&lt;', context_today().strftime('%Y-%m-%d')), ('amount_residual', '&gt;', 0)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('rz_wa_overdue_list')})]"/>
+        <field name="search_view_id" ref="rz_wa_overdue_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No invoice is overdue</p>
+            <p>Invoices past their due date show up here, with a button that opens WhatsApp and a ready reminder.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_rz_wa_overdue" name="Overdue on WhatsApp" action="action_rz_wa_overdue"
+              parent="account.menu_finance_receivables" sequence="3" groups="account.group_account_invoice"/>
+</odoo>

@@ -1,6 +1,3 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* rz_sale_margin_insights
 #
 msgid ""
 msgstr ""
@@ -35,6 +32,12 @@ msgstr "Sociétés"
 #: model:ir.model,name:rz_sale_margin_insights.model_res_config_settings
 msgid "Config Settings"
 msgstr "Paramètres de configuration"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order_line__rz_lowest_price
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "Lowest Price"
+msgstr "Prix plancher"
 
 #. module: rz_sale_margin_insights
 #: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_margin_pct
@@ -86,9 +89,19 @@ msgid "Rz Premium Url"
 msgstr "Lien de l’application complète"
 
 #. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order_line__rz_price_too_low
+msgid "Rz Price Too Low"
+msgstr "Prix trop bas"
+
+#. module: rz_sale_margin_insights
 #: model:ir.model,name:rz_sale_margin_insights.model_sale_order
 msgid "Sales Order"
 msgstr "Bon de commande"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Ligne de bon de commande"
 
 #. module: rz_sale_margin_insights
 #: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
@@ -111,3 +124,12 @@ msgstr "Marge visée (%)"
 #: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_res_config_settings
 msgid "Target margin"
 msgstr "Marge visée"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_sale_order_line__rz_lowest_price
+msgid ""
+"The lowest unit price that still reaches your target margin, with the "
+"discount of the line."
+msgstr ""
+"Le prix unitaire le plus bas qui atteint encore votre marge cible, avec la "
+"remise de la ligne."

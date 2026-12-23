@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 18:02+0000\n"
-"PO-Revision-Date: 2026-12-22 18:02+0000\n"
+"POT-Creation-Date: 2026-12-23 03:26+0000\n"
+"PO-Revision-Date: 2026-12-23 03:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,18 +16,40 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "%s file(s) skipped"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "Add the PDF first."
+msgstr ""
+
+#. module: rz_pdf_bill_starter
 #: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
 msgid "Add the supplier's invoice"
 msgstr ""
 
 #. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Add your suppliers' invoices"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
 #: model:ir.ui.menu,name:rz_pdf_bill_starter.menu_rz_pdf_bill
-msgid "Bill from PDF"
+msgid "Bills from PDFs"
 msgstr ""
 
 #. module: rz_pdf_bill_starter
 #: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
 msgid "Cancel"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__file_ids
+msgid "Choose the PDFs"
 msgstr ""
 
 #. module: rz_pdf_bill_starter
@@ -43,6 +65,12 @@ msgstr ""
 #. module: rz_pdf_bill_starter
 #: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "Draft Bills"
 msgstr ""
 
 #. module: rz_pdf_bill_starter
@@ -76,6 +104,11 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Make the draft bills"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
 #: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__move_id
 msgid "Move"
 msgstr ""
@@ -89,8 +122,20 @@ msgid ""
 msgstr ""
 
 #. module: rz_pdf_bill_starter
+#: model:ir.model.fields,help:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__file_ids
+msgid "One draft bill is made for each file."
+msgstr ""
+
+#. module: rz_pdf_bill_starter
 #: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__pdf_name
 msgid "Pdf Name"
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid ""
+"Several PDFs at once: each one becomes a draft bill, with its vendor and the"
+" file beside it."
 msgstr ""
 
 #. module: rz_pdf_bill_starter
@@ -133,9 +178,21 @@ msgstr ""
 #. module: rz_pdf_bill_starter
 #. odoo-python
 #: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "The same file was added twice."
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "The supplier was not found in the PDF: choose it on the bill."
+msgstr ""
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
 msgid ""
 "The supplier was not found in this PDF. Check that it exists in Contacts as "
-"a company, with the name, VAT number or e-mail printed on the invoice."
+"a company or a vendor, with the name, VAT number or e-mail printed on the invoice."
 msgstr ""
 
 #. module: rz_pdf_bill_starter

@@ -1,7 +1,7 @@
 {
     'name': 'PDF Vendor Bill Starter',
-    'version': '18.0.1.1.0',
-    'summary': 'Drop a supplier invoice PDF: the vendor is found from the name, VAT number or e-mail printed on it, and the PDF is attached and shown next to the bill. Read on your own server.',
+    'version': '18.0.1.2.0',
+    'summary': 'Drop supplier invoice PDFs, one or many at once: each becomes a draft bill with its vendor, found from the name, VAT number or e-mail printed on it, and the PDF is attached and shown next to the bill. Read on your own server.',
     'author': 'RazTech',
     'support': 'tianay.razakamanana.mu@gmail.com',
     'category': 'Accounting/Accounting',
