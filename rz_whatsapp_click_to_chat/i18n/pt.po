@@ -1,0 +1,291 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 18:02+0000\n"
+"PO-Revision-Date: 2026-12-22 18:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_kanban
+msgid "<i class=\"oi me-1\" data-icon=\"oi_whatsapp\" title=\"WhatsApp\"/>Remind"
+msgstr "<i class=\"oi me-1\" data-icon=\"oi_whatsapp\" title=\"WhatsApp\"/>Lembrar"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_partner_form
+msgid "<span class=\"o_stat_text\">WhatsApp</span>"
+msgstr "<span class=\"o_stat_text\">WhatsApp</span>"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid "A friendly reminder: these invoices are past their due date."
+msgstr "Um lembrete amigável: estas faturas já passaram a data de vencimento."
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid ""
+"A friendly reminder: your invoice %(name)s was due on %(date)s. %(amount)s "
+"are still to be paid."
+msgstr ""
+"Um lembrete amigável: a sua fatura %(name)s vencia a %(date)s. Faltam pagar "
+"%(amount)s."
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
+msgid "Change it if you like. You press send in WhatsApp."
+msgstr "Altere-a se quiser. É você que carrega em enviar no WhatsApp."
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__partner_id
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_list
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_account_bank_statement_line__rz_wa_days_late
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_account_move__rz_wa_days_late
+msgid "Days Late"
+msgstr "Dias de atraso"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_list
+msgid "Due Date"
+msgstr "Data de vencimento"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid ""
+"Enter the WhatsApp number with its country code, e.g. +33 6 12 34 56 78."
+msgstr ""
+"Introduza o número de WhatsApp com o indicativo do país, p. ex. +33 6 12 34 "
+"56 78."
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid "Hello %s,"
+msgstr "Olá %s,"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid "Hello,"
+msgstr "Olá,"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid "Here is your invoice %(name)s (%(amount)s):"
+msgstr "Aqui está a sua fatura %(name)s (%(amount)s):"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid "Here is your quotation %(name)s (%(amount)s):"
+msgstr "Aqui está a sua cotação %(name)s (%(amount)s):"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid ""
+"If you have paid in the meantime, please ignore this message. Thank you!"
+msgstr "Se entretanto já pagou, ignore esta mensagem. Obrigado!"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_list
+msgid "Invoice"
+msgstr "Fatura"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.actions.act_window,help:rz_whatsapp_click_to_chat.action_rz_wa_overdue
+msgid ""
+"Invoices past their due date show up here, with a button that opens WhatsApp"
+" and a ready reminder."
+msgstr ""
+"As faturas vencidas aparecem aqui, com um botão que abre o WhatsApp e um "
+"lembrete pronto."
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model,name:rz_whatsapp_click_to_chat.model_account_move
+msgid "Journal Entry"
+msgstr "Lançamento contabilístico"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_account_bank_statement_line__rz_wa_reminded
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_account_move__rz_wa_reminded
+msgid "Last Reminder"
+msgstr "Último lembrete"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_kanban
+msgid "Last reminder:"
+msgstr "Último lembrete:"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__message
+msgid "Message"
+msgstr "Mensagem"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_search
+msgid "My Invoices"
+msgstr "As minhas faturas"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_search
+msgid "Never Reminded"
+msgstr "Nunca lembradas"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.actions.act_window,help:rz_whatsapp_click_to_chat.action_rz_wa_overdue
+msgid "No invoice is overdue"
+msgstr "Nenhuma fatura está vencida"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
+msgid "Open WhatsApp"
+msgstr "Abrir o WhatsApp"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model,name:rz_whatsapp_click_to_chat.model_rz_wa_click_wizard
+msgid "Open a WhatsApp chat"
+msgstr "Abrir uma conversa do WhatsApp"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__overdue
+msgid "Overdue"
+msgstr "Vencida"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.actions.act_window,name:rz_whatsapp_click_to_chat.action_rz_wa_overdue
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_list
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_search
+msgid "Overdue Invoices"
+msgstr "Faturas vencidas"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.ui.menu,name:rz_whatsapp_click_to_chat.menu_rz_wa_overdue
+msgid "Overdue on WhatsApp"
+msgstr "Vencidas no WhatsApp"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_list
+msgid "Remind"
+msgstr "Lembrar"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/models/account_move.py:0
+msgid "Reminder on WhatsApp"
+msgstr "Lembrete no WhatsApp"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
+msgid "Reply from Odoo: WhatsApp Cloud API Inbox"
+msgstr "Responda a partir do Odoo: WhatsApp Cloud API Inbox"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__res_id
+msgid "Res"
+msgstr "Registo"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__res_model
+msgid "Res Model"
+msgstr "Modelo do registo"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_list
+msgid "Still to Pay"
+msgstr "Por pagar"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_list
+msgid "Total"
+msgstr "Total"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.actions.act_window,name:rz_whatsapp_click_to_chat.action_rz_wa_click
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_account_bank_statement_line__rz_wa_phone
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_account_move__rz_wa_phone
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_invoice_form
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_sale_order_form
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__phone
+msgid "WhatsApp Number"
+msgstr "Número de WhatsApp"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+msgid "WhatsApp chat opened with"
+msgstr "Conversa do WhatsApp aberta com"
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,help:rz_whatsapp_click_to_chat.field_account_bank_statement_line__rz_wa_reminded
+#: model:ir.model.fields,help:rz_whatsapp_click_to_chat.field_account_move__rz_wa_reminded
+msgid ""
+"When a reminder was last opened in WhatsApp from the list of overdue "
+"invoices."
+msgstr ""
+"Quando foi aberto pela última vez um lembrete no WhatsApp a partir da lista "
+"de faturas vencidas."
+
+#. module: rz_whatsapp_click_to_chat
+#: model:ir.model.fields,help:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__phone
+msgid "With the country code, e.g. +33 6 12 34 56 78."
+msgstr "Com o indicativo do país, p. ex. +33 6 12 34 56 78."
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_kanban
+msgid "days late"
+msgstr "dias de atraso"

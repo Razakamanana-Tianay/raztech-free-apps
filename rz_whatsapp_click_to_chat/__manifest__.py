@@ -1,6 +1,6 @@
 {
     'name': 'WhatsApp Click to Chat',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.3.0',
     'summary': 'A WhatsApp button on quotations, sales orders, invoices and contacts, and a list of overdue invoices with a reminder ready for each customer. It opens WhatsApp, on the phone or on the web, with the message and the link to the document. No API and no Meta account.',
     'author': 'RazTech',
     'support': 'tianay.razakamanana.mu@gmail.com',

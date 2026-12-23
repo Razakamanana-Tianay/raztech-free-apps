@@ -6,14 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 03:26+0000\n"
-"PO-Revision-Date: 2026-12-23 03:26+0000\n"
+"POT-Creation-Date: 2026-12-23 05:24+0000\n"
+"PO-Revision-Date: 2026-12-23 05:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_kanban
+msgid "<i class=\"oi me-1\" data-icon=\"oi_whatsapp\" title=\"WhatsApp\"/>Remind"
+msgstr ""
 
 #. module: rz_whatsapp_click_to_chat
 #: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_partner_form
@@ -153,6 +158,11 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_kanban
+msgid "Last reminder:"
+msgstr ""
+
+#. module: rz_whatsapp_click_to_chat
 #: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__message
 msgid "Message"
 msgstr ""
@@ -267,4 +277,9 @@ msgstr ""
 #. module: rz_whatsapp_click_to_chat
 #: model:ir.model.fields,help:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__phone
 msgid "With the country code, e.g. +33 6 12 34 56 78."
+msgstr ""
+
+#. module: rz_whatsapp_click_to_chat
+#: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_kanban
+msgid "days late"
 msgstr ""

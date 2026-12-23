@@ -4,6 +4,17 @@ from odoo import api, fields, models
 PREMIUM_URL = 'https://apps.odoo.com/apps/modules/20.0/sale_profit_guardian'
 
 
+class IrUiMenu(models.Model):
+    _inherit = 'ir.ui.menu'
+
+    def _load_menus_blacklist(self):
+        # Margin Discount Approval brings the same analysis: show it once
+        hidden = super()._load_menus_blacklist()
+        if self.env.ref('sale_profit_guardian.menu_guard_margin_analysis', raise_if_not_found=False):
+            hidden.append(self.env.ref('rz_sale_margin_insights.menu_rz_margin_analysis').id)
+        return hidden
+
+
 class ResCompany(models.Model):
     _inherit = 'res.company'
 
@@ -24,21 +35,35 @@ class SaleOrder(models.Model):
     rz_below_target = fields.Boolean(string='Below Target Margin', compute='_compute_rz_margin')
     rz_target_margin = fields.Float(related='company_id.rz_target_margin')
     rz_premium_url = fields.Char(compute='_compute_rz_margin')
+    rz_margin_notice = fields.Boolean(compute='_compute_rz_margin')
+
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type in ('list', 'tree') and 'guard_margin_percent' in self._fields:
+            # Margin Discount Approval has its own Margin % column, which knows the rules: one is enough
+            for node in arch.xpath("//field[@name='guard_margin_percent']")[:1] and arch.xpath("//field[@name='rz_margin_pct']"):
+                node.getparent().remove(node)
+        return arch, view
 
     @api.depends_context('uid')
-    @api.depends('margin', 'amount_untaxed', 'company_id.rz_target_margin', 'order_line')
+    @api.depends('margin', 'amount_untaxed', 'company_id.rz_target_margin', 'order_line', 'state')
     def _compute_rz_margin(self):
         # Margin Discount Approval can hide costs from some salespeople: this column follows it
         hidden = self.env.user.has_group('sale_profit_guardian.group_hide_costs')
+        approvals = 'guard_rule_id' in self._fields
         for order in self:
-            order.rz_premium_url = PREMIUM_URL
+            order.rz_premium_url = not approvals and PREMIUM_URL
             if hidden:
-                order.rz_margin_pct = order.rz_below_target = False
+                order.rz_margin_pct = order.rz_below_target = order.rz_margin_notice = False
                 continue
             has_lines = bool(order.order_line.filtered(lambda l: not l.display_type))
             pct = (order.margin / order.amount_untaxed * 100) if order.amount_untaxed else 0.0
             order.rz_margin_pct = pct
             order.rz_below_target = has_lines and round(pct, 2) < order.company_id.rz_target_margin
+            # a rule of Margin Discount Approval says it already
+            order.rz_margin_notice = order.rz_below_target and order.state in ('draft', 'sent') and not (
+                approvals and order.guard_rule_id)
 
 
 class SaleOrderLine(models.Model):

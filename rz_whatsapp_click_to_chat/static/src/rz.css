@@ -9,3 +9,7 @@
 .o_rz_wa_hint { max-width: 520px; margin: 8px 0 0 auto; font-size: 13px; color: #45574f; }
 .o_rz_wa_overdue .o_rz_wa_remind { border: 0; border-radius: 10px; background: #25d366; color: #0d231d; font-weight: 700; }
 .o_rz_wa_overdue .o_rz_wa_remind:hover { background: #1fbd5a; color: #0d231d; }
+.o_rz_wa_cards .o_rz_wa_name { font-size: 16px; font-weight: 700; }
+.o_rz_wa_cards .o_rz_wa_line { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; color: #45574f; font-size: 14px; }
+.o_rz_wa_cards .o_rz_wa_line b { color: #0d231d; white-space: nowrap; }
+.o_rz_wa_cards .o_rz_wa_remind { width: 100%; min-height: 44px; margin-top: 12px; font-size: 16px; }

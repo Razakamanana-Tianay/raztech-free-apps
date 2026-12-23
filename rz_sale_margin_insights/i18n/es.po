@@ -1,0 +1,147 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 18:02+0000\n"
+"PO-Revision-Date: 2026-12-22 18:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "% target"
+msgstr "% de objetivo"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_below_target
+msgid "Below Target Margin"
+msgstr "Por debajo del margen objetivo"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order_line__rz_lowest_price
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "Lowest Price"
+msgstr "Precio mínimo"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_margin_pct
+msgid "Margin %"
+msgstr "Margen %"
+
+#. module: rz_sale_margin_insights
+#: model:ir.actions.act_window,name:rz_sale_margin_insights.action_rz_margin_analysis
+#: model:ir.ui.menu,name:rz_sale_margin_insights.menu_rz_margin_analysis
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_analysis_graph
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_analysis_pivot
+msgid "Margin Analysis"
+msgstr "Análisis de márgenes"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "Margin below your"
+msgstr "Margen por debajo de su"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.actions.act_window,help:rz_sale_margin_insights.action_rz_margin_analysis
+msgid ""
+"Margin by salesperson and month. Group by customer, product or product "
+"category from the search bar."
+msgstr ""
+"Margen por vendedor y mes. Agrupe por cliente, producto o categoría de "
+"producto desde la barra de búsqueda."
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menú"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.actions.act_window,help:rz_sale_margin_insights.action_rz_margin_analysis
+msgid "No confirmed sales yet"
+msgstr "Aún no hay ventas confirmadas"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_res_company__rz_target_margin
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_res_config_settings__rz_target_margin
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_sale_order__rz_target_margin
+msgid "Quotations below this margin are shown in red."
+msgstr "Los presupuestos por debajo de este margen se muestran en rojo."
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_res_config_settings
+msgid "Quotations below this margin show in red, with a warning on the order."
+msgstr ""
+"Los presupuestos por debajo de este margen se muestran en rojo, con un aviso"
+" en el pedido."
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_margin_notice
+msgid "Rz Margin Notice"
+msgstr "Aviso de margen"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_premium_url
+msgid "Rz Premium Url"
+msgstr "Enlace a la app completa"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order_line__rz_price_too_low
+msgid "Rz Price Too Low"
+msgstr "Precio demasiado bajo"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea de pedido de venta"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "See Margin Discount Approval"
+msgstr "Ver Margin Discount Approval"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "Should such quotations wait for your approval?"
+msgstr "¿Deben estos presupuestos esperar su aprobación?"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_res_company__rz_target_margin
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_res_config_settings__rz_target_margin
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_target_margin
+msgid "Target Margin (%)"
+msgstr "Margen objetivo (%)"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_res_config_settings
+msgid "Target margin"
+msgstr "Margen objetivo"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_sale_order_line__rz_lowest_price
+msgid ""
+"The lowest unit price that still reaches your target margin, with the "
+"discount of the line."
+msgstr ""
+"El precio unitario más bajo que aún alcanza su margen objetivo, con el "
+"descuento de la línea."
