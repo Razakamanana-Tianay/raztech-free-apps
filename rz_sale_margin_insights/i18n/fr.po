@@ -67,6 +67,11 @@ msgstr ""
 " produits depuis la barre de recherche."
 
 #. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menu"
+
+#. module: rz_sale_margin_insights
 #: model_terms:ir.actions.act_window,help:rz_sale_margin_insights.action_rz_margin_analysis
 msgid "No confirmed sales yet"
 msgstr "Aucune vente confirmée pour le moment"
@@ -82,6 +87,11 @@ msgstr "Les devis sous cette marge sont affichés en rouge."
 #: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_res_config_settings
 msgid "Quotations below this margin show in red, with a warning on the order."
 msgstr "Les devis sous cette marge sont en rouge, avec un avis sur le devis."
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_margin_notice
+msgid "Rz Margin Notice"
+msgstr "Avertissement de marge"
 
 #. module: rz_sale_margin_insights
 #: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_premium_url

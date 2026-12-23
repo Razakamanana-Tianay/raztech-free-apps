@@ -25,6 +25,22 @@ class TestMarginInsights(HttpCase):
         self.assertTrue(low.rz_below_target)
         self.assertFalse(good.rz_below_target)
 
+    def test_notice_and_columns(self):
+        low, good = self._order(self.cheap), self._order(self.rich)
+        self.assertEqual((low.rz_margin_notice, good.rz_margin_notice), (True, False))
+        arch = self.env['sale.order'].get_view(self.env.ref('sale.view_quotation_tree').id, 'list')['arch']
+        shown = [name for name in ('rz_margin_pct', 'guard_margin_percent') if f'name="{name}"' in arch]
+        self.assertEqual(len(shown), 1, 'one Margin % column, also next to Margin Discount Approval')
+        if 'guard_rule_id' in low._fields:
+            self.assertFalse(low.rz_premium_url)
+            self.env['sale.margin.rule'].create({'name': '20 %', 'min_margin_percent': 20})
+            low.invalidate_recordset()
+            self.assertFalse(low.rz_margin_notice, 'the rule says it already')
+            menus = self.env['ir.ui.menu'].load_menus(False)
+            self.assertNotIn(self.env.ref('rz_sale_margin_insights.menu_rz_margin_analysis').id, menus)
+        low.action_confirm()
+        self.assertFalse(low.rz_margin_notice)
+
     def test_target_is_per_company_setting(self):
         low = self._order(self.cheap)
         settings = self.env['res.config.settings'].create({'rz_target_margin': 10.0})
