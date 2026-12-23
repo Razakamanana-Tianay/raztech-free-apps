@@ -25,4 +25,4 @@ On a phone the list becomes cards: one thumb is enough.
 This app opens WhatsApp and you press send. To send reminders automatically, a chosen number of days after the due date, you need the WhatsApp Cloud API and a template approved by Meta: see [how to connect WhatsApp to Odoo](connect-whatsapp-to-odoo.md).
 
 ---
-[All free apps](../README.md)
+Next: [follow up quotations without an answer](quotation-follow-up-whatsapp-odoo.md) · [All free apps](../README.md)
