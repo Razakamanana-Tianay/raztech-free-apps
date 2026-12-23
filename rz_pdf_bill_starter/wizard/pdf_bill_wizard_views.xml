@@ -19,7 +19,7 @@
                     <button name="action_apply" string="Find the supplier" type="object" class="btn-primary" icon="fa-magic" invisible="not move_id"/>
                     <button name="action_apply" string="Make the draft bills" type="object" class="btn-primary" icon="fa-magic" invisible="move_id"/>
                     <button string="Cancel" special="cancel" class="btn-secondary"/>
-                    <a role="button" href="https://apps.odoo.com/apps/modules/17.0/smart_ocr_document_parser" target="_blank" class="btn btn-link ms-auto">Fill the lines too: PDF Invoice Import</a>
+                    <a role="button" href="https://apps.odoo.com/apps/modules/17.0/smart_ocr_document_parser" target="_blank" class="btn btn-link ms-auto">Fill the lines too: PDF Vendor Bill Import</a>
                 </footer>
             </form>
         </field>

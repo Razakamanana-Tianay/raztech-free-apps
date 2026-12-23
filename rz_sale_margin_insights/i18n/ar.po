@@ -1,0 +1,143 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 18:02+0000\n"
+"PO-Revision-Date: 2026-12-22 18:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "% target"
+msgstr "% المستهدف"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_below_target
+msgid "Below Target Margin"
+msgstr "أقل من الهامش المستهدف"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order_line__rz_lowest_price
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "Lowest Price"
+msgstr "أدنى سعر"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_margin_pct
+msgid "Margin %"
+msgstr "هامش الربح %"
+
+#. module: rz_sale_margin_insights
+#: model:ir.actions.act_window,name:rz_sale_margin_insights.action_rz_margin_analysis
+#: model:ir.ui.menu,name:rz_sale_margin_insights.menu_rz_margin_analysis
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_analysis_graph
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_analysis_pivot
+msgid "Margin Analysis"
+msgstr "تحليل هوامش الربح"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "Margin below your"
+msgstr "الهامش أقل من"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.actions.act_window,help:rz_sale_margin_insights.action_rz_margin_analysis
+msgid ""
+"Margin by salesperson and month. Group by customer, product or product "
+"category from the search bar."
+msgstr ""
+"هامش الربح حسب مندوب المبيعات والشهر. اجمع حسب العميل أو المنتج أو فئة "
+"المنتج من شريط البحث."
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_ir_ui_menu
+msgid "Menu"
+msgstr "القائمة"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.actions.act_window,help:rz_sale_margin_insights.action_rz_margin_analysis
+msgid "No confirmed sales yet"
+msgstr "لا توجد مبيعات مؤكدة بعد"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_res_company__rz_target_margin
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_res_config_settings__rz_target_margin
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_sale_order__rz_target_margin
+msgid "Quotations below this margin are shown in red."
+msgstr "تظهر عروض الأسعار التي تقل عن هذا الهامش بالأحمر."
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_res_config_settings
+msgid "Quotations below this margin show in red, with a warning on the order."
+msgstr "تظهر عروض الأسعار التي تقل عن هذا الهامش بالأحمر، مع تنبيه على الطلب."
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_margin_notice
+msgid "Rz Margin Notice"
+msgstr "تنبيه الهامش"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_premium_url
+msgid "Rz Premium Url"
+msgstr "رابط التطبيق الكامل"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order_line__rz_price_too_low
+msgid "Rz Price Too Low"
+msgstr "السعر منخفض جدًا"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_sale_order
+msgid "Sales Order"
+msgstr "أمر بيع"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model,name:rz_sale_margin_insights.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "سطر أمر البيع"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "See Margin Discount Approval"
+msgstr "عرض Margin Discount Approval"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_order_form
+msgid "Should such quotations wait for your approval?"
+msgstr "هل يجب أن تنتظر عروض الأسعار هذه موافقتك؟"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_res_company__rz_target_margin
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_res_config_settings__rz_target_margin
+#: model:ir.model.fields,field_description:rz_sale_margin_insights.field_sale_order__rz_target_margin
+msgid "Target Margin (%)"
+msgstr "الهامش المستهدف (%)"
+
+#. module: rz_sale_margin_insights
+#: model_terms:ir.ui.view,arch_db:rz_sale_margin_insights.rz_margin_res_config_settings
+msgid "Target margin"
+msgstr "الهامش المستهدف"
+
+#. module: rz_sale_margin_insights
+#: model:ir.model.fields,help:rz_sale_margin_insights.field_sale_order_line__rz_lowest_price
+msgid ""
+"The lowest unit price that still reaches your target margin, with the "
+"discount of the line."
+msgstr "أدنى سعر وحدة يحقق هامشك المستهدف، مع خصم السطر."

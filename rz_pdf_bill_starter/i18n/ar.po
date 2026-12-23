@@ -1,0 +1,215 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 18:02+0000\n"
+"PO-Revision-Date: 2026-12-22 18:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "%s file(s) skipped"
+msgstr "تم تخطي %s ملف"
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "Add the PDF first."
+msgstr "أضف ملف PDF أولًا."
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Add the supplier's invoice"
+msgstr "أضف فاتورة المورد"
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Add your suppliers' invoices"
+msgstr "أضف فواتير مورديك"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.ui.menu,name:rz_pdf_bill_starter.menu_rz_pdf_bill
+msgid "Bills from PDFs"
+msgstr "فواتير من ملفات PDF"
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__file_ids
+msgid "Choose the PDFs"
+msgstr "اختر ملفات PDF"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "Draft Bills"
+msgstr "مسودات الفواتير"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,help:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__move_id
+msgid "Empty: a new vendor bill is created."
+msgstr "فارغ: تُنشأ فاتورة مورد جديدة."
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Fill the lines too: PDF Vendor Bill Import"
+msgstr "ملء السطور أيضًا: PDF Vendor Bill Import"
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Find the supplier"
+msgstr "العثور على المورد"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Make the draft bills"
+msgstr "إنشاء مسودات الفواتير"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__move_id
+msgid "Move"
+msgstr "الفاتورة"
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid ""
+"No text in this PDF: it is probably a scan or a photo. Only PDFs with "
+"selectable text are supported."
+msgstr ""
+"لا يوجد نص في ملف PDF هذا: هو على الأرجح مسح ضوئي أو صورة. لا تُدعم إلا "
+"ملفات PDF ذات النص القابل للتحديد."
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,help:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__file_ids
+msgid "One draft bill is made for each file."
+msgstr "تُنشأ مسودة فاتورة واحدة لكل ملف."
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__pdf_name
+msgid "Pdf Name"
+msgstr "اسم ملف PDF"
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid ""
+"Several PDFs at once: each one becomes a draft bill, with its vendor and the"
+" file beside it."
+msgstr ""
+"عدة ملفات PDF دفعة واحدة: يصبح كل منها مسودة فاتورة، مع موردها والملف "
+"بجانبها."
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model,name:rz_pdf_bill_starter.model_rz_pdf_bill_wizard
+msgid "Start a vendor bill from a PDF"
+msgstr "بدء فاتورة مورد من ملف PDF"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.actions.act_window,name:rz_pdf_bill_starter.action_rz_pdf_bill
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_move_form
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Start from a PDF"
+msgstr "البدء من ملف PDF"
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "Start from a draft vendor bill."
+msgstr "ابدأ من مسودة فاتورة مورد."
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__pdf
+msgid "Supplier PDF"
+msgstr "ملف PDF للمورد"
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "Supplier found in the PDF:"
+msgstr "المورد الموجود في ملف PDF:"
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid ""
+"The Python library 'pdfplumber' is missing. Ask your administrator: pip "
+"install pdfplumber"
+msgstr ""
+"مكتبة بايثون 'pdfplumber' غير موجودة. اطلب من المسؤول: pip install "
+"pdfplumber"
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "The same file was added twice."
+msgstr "أُضيف الملف نفسه مرتين."
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "The supplier was not found in the PDF: choose it on the bill."
+msgstr "لم يُعثر على المورد في ملف PDF: اختره في الفاتورة."
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid ""
+"The supplier was not found in this PDF. Check that it exists in Contacts as "
+"a company or a vendor, with the name, VAT number or e-mail printed on the "
+"invoice."
+msgstr ""
+"لم يُعثر على المورد في ملف PDF هذا. تأكد من وجوده في جهات الاتصال كشركة أو "
+"مورد، بالاسم أو الرقم الضريبي أو البريد المطبوع على الفاتورة."
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid ""
+"The vendor is found from the PDF, and the file is attached to the bill."
+msgstr "يُستخرج المورد من ملف PDF، ويُرفق الملف بالفاتورة."
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "This file could not be read as a PDF (%s)."
+msgstr "تعذرت قراءة هذا الملف كملف PDF (%s)."

@@ -126,3 +126,26 @@ class TestClickToChat(HttpCase):
             """,
             login='admin',
         )
+
+    def test_overdue_cards_on_a_phone(self):
+        self._invoice(fields.Date.context_today(self.partner) - timedelta(days=12))
+        action = self.env.ref('rz_whatsapp_click_to_chat.action_rz_wa_overdue')
+        self.assertEqual([kind for _view, kind in action.views][:2], ['tree', 'kanban'])
+        self.patch(type(self), 'browser_size', '390x844')  # 17 reads them on the class
+        self.patch(type(self), 'touch_enabled', True)
+        self.browser_js(
+            f'/web#action={action.id}',
+            """
+            const t = setInterval(() => {
+                const m = document.querySelector('.modal [name=message] textarea');
+                if (m && m.value.includes('A friendly reminder')) { clearInterval(t); console.log('test successful'); return; }
+                const card = [...document.querySelectorAll('.o_rz_wa_cards .o_kanban_record')].find(r => r.textContent.includes('Sarah Collins'));
+                if (!card || m) { return; }
+                const button = card.querySelector('.o_rz_wa_remind'), box = button.getBoundingClientRect();
+                if (box.left < 0 || box.right > window.innerWidth) { clearInterval(t); console.error('the button is off the screen'); return; }
+                button.click();
+            }, 500);
+            setTimeout(() => console.error('overdue cards or reminder missing'), 20000);
+            """,
+            login='admin',
+        )

@@ -19,6 +19,33 @@
         </field>
     </record>
 
+    <!-- The same invoices on a phone: one card each, with its button -->
+    <record id="rz_wa_overdue_kanban" model="ir.ui.view">
+        <field name="name">account.move.kanban.rz.wa.overdue</field>
+        <field name="model">account.move</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <kanban create="false" edit="false" default_order="invoice_date_due" class="o_rz_wa_overdue o_rz_wa_cards">
+                <field name="company_currency_id"/>
+                <field name="rz_wa_reminded"/>
+                <templates>
+                    <t t-name="kanban-box"><div class="oe_kanban_card oe_kanban_global_click">
+                        <div class="d-flex justify-content-between gap-2">
+                            <field name="partner_id" class="o_rz_wa_name"/>
+                            <field name="amount_residual_signed" widget="monetary" options="{'currency_field': 'company_currency_id'}" class="o_rz_wa_name"/>
+                        </div>
+                        <div class="o_rz_wa_line">
+                            <span><field name="name"/> · <field name="invoice_date_due"/></span>
+                            <b><field name="rz_wa_days_late"/> days late</b>
+                        </div>
+                        <div t-if="record.rz_wa_reminded.raw_value" class="o_rz_wa_line"><span>Last reminder: <field name="rz_wa_reminded"/></span></div>
+                        <button name="action_rz_wa_remind" type="object" class="btn o_rz_wa_remind"><i class="fa fa-whatsapp me-1" title="WhatsApp"/>Remind</button>
+                    </div></t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
     <record id="rz_wa_overdue_search" model="ir.ui.view">
         <field name="name">account.move.search.rz.wa.overdue</field>
         <field name="model">account.move</field>
@@ -36,10 +63,11 @@
     <record id="action_rz_wa_overdue" model="ir.actions.act_window">
         <field name="name">Overdue Invoices</field>
         <field name="res_model">account.move</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">tree,kanban,form</field>
         <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial')),
             ('invoice_date_due', '&lt;', context_today().strftime('%Y-%m-%d')), ('amount_residual', '&gt;', 0)]</field>
-        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('rz_wa_overdue_list')})]"/>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'sequence': 1, 'view_mode': 'tree', 'view_id': ref('rz_wa_overdue_list')}),
+            (0, 0, {'sequence': 2, 'view_mode': 'kanban', 'view_id': ref('rz_wa_overdue_kanban')})]"/>
         <field name="search_view_id" ref="rz_wa_overdue_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No invoice is overdue</p>
