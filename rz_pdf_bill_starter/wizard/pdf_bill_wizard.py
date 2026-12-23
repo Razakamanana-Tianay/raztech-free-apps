@@ -24,14 +24,15 @@ class PdfBillWizard(models.TransientModel):
     _description = 'Start a vendor bill from a PDF'
 
     move_id = fields.Many2one('account.move', ondelete='cascade', help='Empty: a new vendor bill is created.')
-    pdf = fields.Binary(string='Supplier PDF', required=True)
+    pdf = fields.Binary(string='Supplier PDF')
     pdf_name = fields.Char()
+    file_ids = fields.Many2many('ir.attachment', string='Choose the PDFs', help='One draft bill is made for each file.')
 
-    def _text(self):
+    def _text(self, content):
         if not pdfplumber:
             raise UserError(_("The Python library 'pdfplumber' is missing. Ask your administrator: pip install pdfplumber"))
         try:
-            with pdfplumber.open(io.BytesIO(base64.b64decode(self.pdf))) as doc:
+            with pdfplumber.open(io.BytesIO(content)) as doc:
                 text = '\n'.join(page.extract_text() or '' for page in doc.pages)
         except Exception as e:
             raise UserError(_("This file could not be read as a PDF (%s).", e)) from e
@@ -41,11 +42,19 @@ class PdfBillWizard(models.TransientModel):
         return text
 
     def _find_supplier(self, text):
-        """Longest supplier name, VAT or e-mail found in the text; never your own companies."""
+        """Longest vendor name, VAT or e-mail found in the text; never your own companies."""
+        Partner = self.env['res.partner']
         haystack = _normalize(text)
-        own = self.env['res.company'].sudo().search([]).partner_id
-        best, best_len = self.env['res.partner'], 0
-        partners = self.env['res.partner'].search([('is_company', '=', True), ('id', 'not in', own.ids)])
+        others = [('id', 'not in', self.env['res.company'].sudo().search([]).partner_id.ids)]
+        found = self._longest_in(haystack, Partner.search(others + ['|', ('is_company', '=', True), ('supplier_rank', '>', 0)]))
+        if not found and Partner._fields['is_company'].compute:
+            # Odoo 20 calls a contact a company only when it has a VAT number: look at the others too
+            found = self._longest_in(haystack, Partner.search(others + [('parent_id', '=', False), ('user_ids', '=', False)]))
+        return found
+
+    @staticmethod
+    def _longest_in(haystack, partners):
+        best, best_len = partners.browse(), 0
         for partner in partners:
             for value in (partner.name, partner.vat, partner.email):
                 key = _normalize(value)
@@ -55,26 +64,66 @@ class PdfBillWizard(models.TransientModel):
 
     def action_apply(self):
         self.ensure_one()
+        if self.file_ids and not self.move_id:
+            return self._start_bills()
+        if not self.pdf:
+            raise UserError(_("Add the PDF first."))
         move = self.move_id
         if move and (move.state != 'draft' or move.move_type not in ('in_invoice', 'in_refund')):
             raise UserError(_("Start from a draft vendor bill."))
-        supplier = self._find_supplier(self._text())
+        content = base64.b64decode(self.pdf)
+        supplier = self._find_supplier(self._text(content))
         if not supplier:
             raise UserError(_("The supplier was not found in this PDF. Check that it exists in Contacts as a "
-                              "company, with the name, VAT number or e-mail printed on the invoice."))
-        if not move:
-            move = self.env['account.move'].create({'move_type': 'in_invoice'})
-        name = self.pdf_name or 'supplier-invoice.pdf'
-        attachment = self.env['ir.attachment'].create({
-            'name': name, 'datas': self.pdf, 'mimetype': 'application/pdf',
-            'res_model': 'account.move', 'res_id': move.id,
-        })
-        move.partner_id = supplier
-        move.message_main_attachment_id = attachment
-        move.message_post(body=Markup('%s <b>%s</b>') % (_('Supplier found in the PDF:'), supplier.display_name),
-                          attachment_ids=attachment.ids)
+                              "company or a vendor, with the name, VAT number or e-mail printed on the invoice."))
+        move = self._start_bill(self.pdf_name or 'supplier-invoice.pdf', content, supplier, move)
         if self.move_id:
             return {'type': 'ir.actions.act_window_close'}
-        return {'type': 'ir.actions.act_window', 'res_model': 'account.move', 'res_id': move.id,
-                'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current',
-                'context': {'default_move_type': 'in_invoice'}}
+        return self._open(move)
+
+    def _start_bill(self, name, content, supplier, move=None):
+        """Draft bill with the PDF beside it; without a supplier, the bill waits for a person to choose it."""
+        move = move or self.env['account.move'].create({'move_type': 'in_invoice'})
+        attachment = self.env['ir.attachment'].create({
+            'name': name, 'raw': content, 'mimetype': 'application/pdf', 'res_model': 'account.move', 'res_id': move.id})
+        if supplier:
+            move.partner_id = supplier
+            note = Markup('%s <b>%s</b>') % (_('Supplier found in the PDF:'), supplier.display_name)
+        else:
+            note = _('The supplier was not found in the PDF: choose it on the bill.')
+        move.message_main_attachment_id = attachment
+        move.message_post(body=note, attachment_ids=attachment.ids)
+        return move
+
+    def _start_bills(self):
+        """One draft bill per file. A file that cannot be read is named, and does not stop the others."""
+        bills, refused, seen = self.env['account.move'], [], set()
+        for file in self.file_ids:
+            content = file.raw or b''
+            if content in seen:
+                refused.append((file.name, _("The same file was added twice.")))
+                continue
+            seen.add(content)
+            try:
+                text = self._text(content)
+            except UserError as e:
+                refused.append((file.name, e.args[0]))
+                continue
+            bills |= self._start_bill(file.name, content, self._find_supplier(text))
+        self.file_ids.filtered(lambda f: f.res_model == self._name).unlink()  # the bills have their own copies
+        if not bills:
+            raise UserError('\n'.join(f'{name}: {why}' for name, why in refused))
+        action = self._open(bills)
+        if refused:
+            return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
+                'title': _('%s file(s) skipped', len(refused)), 'message': '\n'.join(f'{name}: {why}' for name, why in refused),
+                'type': 'warning', 'sticky': True, 'next': action}}
+        return action
+
+    def _open(self, bills):
+        action = {'type': 'ir.actions.act_window', 'name': _('Draft Bills'), 'res_model': 'account.move', 'target': 'current',
+                  'context': {'default_move_type': 'in_invoice'}}
+        if len(bills) == 1:
+            return dict(action, res_id=bills.id, view_mode='form', views=[(False, 'form')])
+        return dict(action, view_mode='tree,form', views=[(self.env.ref('account.view_in_invoice_bill_tree').id, 'tree'), (False, 'form')],
+                    domain=[('id', 'in', bills.ids)])

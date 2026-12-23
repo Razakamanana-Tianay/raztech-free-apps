@@ -1,6 +1,3 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* rz_pdf_bill_starter
 #
 msgid ""
 msgstr ""
@@ -17,19 +14,41 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "%s file(s) skipped"
+msgstr "%s fichier(s) ignoré(s)"
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "Add the PDF first."
+msgstr "Ajoutez d'abord le PDF."
+
+#. module: rz_pdf_bill_starter
 #: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
 msgid "Add the supplier's invoice"
 msgstr "Ajoutez la facture du fournisseur"
 
 #. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Add your suppliers' invoices"
+msgstr "Ajoutez les factures de vos fournisseurs"
+
+#. module: rz_pdf_bill_starter
 #: model:ir.ui.menu,name:rz_pdf_bill_starter.menu_rz_pdf_bill
-msgid "Bill from PDF"
-msgstr "Facture depuis un PDF"
+msgid "Bills from PDFs"
+msgstr "Factures depuis des PDF"
 
 #. module: rz_pdf_bill_starter
 #: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
 msgid "Cancel"
 msgstr "Annuler"
+
+#. module: rz_pdf_bill_starter
+#: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__file_ids
+msgid "Choose the PDFs"
+msgstr "Choisir les PDF"
 
 #. module: rz_pdf_bill_starter
 #: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__create_uid
@@ -45,6 +64,12 @@ msgstr "Créé le"
 #: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "Draft Bills"
+msgstr "Factures en brouillon"
 
 #. module: rz_pdf_bill_starter
 #: model:ir.model.fields,help:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__move_id
@@ -77,6 +102,11 @@ msgid "Last Updated on"
 msgstr "Mis à jour le"
 
 #. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid "Make the draft bills"
+msgstr "Créer les brouillons"
+
+#. module: rz_pdf_bill_starter
 #: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__move_id
 msgid "Move"
 msgstr "Pièce comptable"
@@ -92,9 +122,23 @@ msgstr ""
 " PDF avec du texte sélectionnable sont lus."
 
 #. module: rz_pdf_bill_starter
+#: model:ir.model.fields,help:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__file_ids
+msgid "One draft bill is made for each file."
+msgstr "Une facture en brouillon est créée pour chaque fichier."
+
+#. module: rz_pdf_bill_starter
 #: model:ir.model.fields,field_description:rz_pdf_bill_starter.field_rz_pdf_bill_wizard__pdf_name
 msgid "Pdf Name"
 msgstr "Nom du PDF"
+
+#. module: rz_pdf_bill_starter
+#: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
+msgid ""
+"Several PDFs at once: each one becomes a draft bill, with its vendor and the"
+" file beside it."
+msgstr ""
+"Plusieurs PDF à la fois : chacun devient une facture en brouillon, avec son "
+"fournisseur et le fichier à côté."
 
 #. module: rz_pdf_bill_starter
 #: model:ir.model,name:rz_pdf_bill_starter.model_rz_pdf_bill_wizard
@@ -138,12 +182,26 @@ msgstr ""
 #. module: rz_pdf_bill_starter
 #. odoo-python
 #: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "The same file was added twice."
+msgstr "Le même fichier a été ajouté deux fois."
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
+msgid "The supplier was not found in the PDF: choose it on the bill."
+msgstr ""
+"Le fournisseur n'a pas été trouvé dans le PDF : choisissez-le sur la "
+"facture."
+
+#. module: rz_pdf_bill_starter
+#. odoo-python
+#: code:addons/rz_pdf_bill_starter/wizard/pdf_bill_wizard.py:0
 msgid ""
 "The supplier was not found in this PDF. Check that it exists in Contacts as "
-"a company, with the name, VAT number or e-mail printed on the invoice."
+"a company or a vendor, with the name, VAT number or e-mail printed on the invoice."
 msgstr ""
 "Le fournisseur n'a pas été trouvé dans ce PDF. Vérifiez qu'il existe dans "
-"Contacts comme société, avec le nom, le numéro de TVA ou l'e-mail imprimé "
+"Contacts comme société ou fournisseur, avec le nom, le numéro de TVA ou l'e-mail imprimé "
 "sur la facture."
 
 #. module: rz_pdf_bill_starter

@@ -6,14 +6,18 @@
         <field name="arch" type="xml">
             <form string="Start from a PDF">
                 <div class="o_rz_pdf">
-                    <div class="o_rz_pdf_title">Add the supplier's invoice</div>
-                    <div class="o_rz_pdf_text">The vendor is found from the PDF, and the file is attached to the bill.</div>
-                    <field name="pdf" filename="pdf_name" nolabel="1" options="{'accepted_file_extensions': '.pdf'}"/>
+                    <div class="o_rz_pdf_title" invisible="not move_id">Add the supplier's invoice</div>
+                    <div class="o_rz_pdf_title" invisible="move_id">Add your suppliers' invoices</div>
+                    <div class="o_rz_pdf_text" invisible="not move_id">The vendor is found from the PDF, and the file is attached to the bill.</div>
+                    <div class="o_rz_pdf_text" invisible="move_id">Several PDFs at once: each one becomes a draft bill, with its vendor and the file beside it.</div>
+                    <field name="pdf" filename="pdf_name" nolabel="1" options="{'accepted_file_extensions': '.pdf'}" invisible="not move_id"/>
+                    <field name="file_ids" widget="many2many_binary" nolabel="1" options="{'accepted_file_extensions': '.pdf'}" invisible="move_id"/>
                     <field name="pdf_name" invisible="1"/>
                 </div>
                 <field name="move_id" invisible="1"/>
                 <footer>
-                    <button name="action_apply" string="Find the supplier" type="object" class="btn-primary" icon="fa-magic"/>
+                    <button name="action_apply" string="Find the supplier" type="object" class="btn-primary" icon="fa-magic" invisible="not move_id"/>
+                    <button name="action_apply" string="Make the draft bills" type="object" class="btn-primary" icon="fa-magic" invisible="move_id"/>
                     <button string="Cancel" special="cancel" class="btn-secondary"/>
                     <a role="button" href="https://apps.odoo.com/apps/modules/17.0/smart_ocr_document_parser" target="_blank" class="btn btn-link ms-auto">Fill the lines too: PDF Invoice Import</a>
                 </footer>
@@ -28,6 +32,6 @@
         <field name="target">new</field>
     </record>
 
-    <menuitem id="menu_rz_pdf_bill" name="Bill from PDF" action="action_rz_pdf_bill"
+    <menuitem id="menu_rz_pdf_bill" name="Bills from PDFs" action="action_rz_pdf_bill"
               parent="account.menu_finance_payables" sequence="2"/>
 </odoo>
