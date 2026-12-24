@@ -18,6 +18,7 @@ Languages: English, French, Spanish, Portuguese, Arabic.
 - [How to follow up a quotation without an answer on WhatsApp](docs/quotation-follow-up-whatsapp-odoo.md)
 - [How to remind customers of overdue invoices on WhatsApp](docs/overdue-invoice-reminder-whatsapp-odoo.md)
 - [How to import supplier PDF invoices into vendor bills](docs/import-supplier-pdf-invoices-odoo.md)
+- [How to check Peppol e-invoices against your purchase orders](docs/check-peppol-e-invoices-odoo.md)
 - [How to control margins and discounts on quotations](docs/margin-and-discount-control-odoo.md)
 
 ## Install
