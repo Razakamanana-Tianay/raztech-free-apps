@@ -15,7 +15,7 @@ Open an invoice and try to select a word with the mouse.
 
 - **You can select it:** the PDF contains text. It can be read exactly, without OCR.
 - **You cannot:** it is a picture (a scan or a photo). It needs OCR, which can take a 6 for a 9: the total must be checked.
-- **It is a Factur-X, ZUGFeRD or UBL invoice:** the figures are stored in the file. No reading is needed at all, and Odoo imports many of them by itself.
+- **It is a Factur-X, ZUGFeRD or UBL invoice:** the figures are stored in the file. No reading is needed at all, and Odoo imports many of them by itself. [Check them all the same](check-peppol-e-invoices-odoo.md).
 
 ## The free way
 
