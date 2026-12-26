@@ -90,6 +90,25 @@ class TestPdfBillStarter(HttpCase):
         self._apply(['Invoice', 'VAT BE0477472701'])
         self.assertEqual(self.bill.partner_id, self.supplier)
 
+    def test_found_by_vat_printed_in_groups(self):
+        for printed in ('BE 0477 472 701', 'BE0477.472.701', 'BE 0477-472-701', 'TVA : be 0477 472 701 - RPM Bruxelles'):
+            with self.subTest(printed=printed):
+                self.bill.partner_id = False
+                self._apply(['Invoice', printed, 'Total 120.00'])
+                self.assertEqual(self.bill.partner_id, self.supplier)
+
+    def test_vat_saved_in_groups(self):
+        # Odoo tidies the VAT number of a contact when it knows the format, not always
+        self.env.cr.execute("UPDATE res_partner SET vat = 'BE 0477 472 701' WHERE id = %s", [self.supplier.id])
+        self.supplier.invalidate_recordset(['vat'])
+        self._apply(['Invoice', 'VAT BE0477472701'])
+        self.assertEqual(self.bill.partner_id, self.supplier)
+
+    def test_other_digits_are_not_a_vat_number(self):
+        for printed in ('Ref ABE 0477 472 701', 'BE 0477 472 7013', 'BE 0477 472 Total 701'):
+            with self.subTest(printed=printed), self.assertRaises(UserError):
+                self._apply(['Invoice', printed])
+
     def test_unknown_supplier_and_scan_are_explained(self):
         with self.assertRaises(UserError):
             self._apply(['Unknown Company Ltd invoice'])
