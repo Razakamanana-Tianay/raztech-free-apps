@@ -92,6 +92,28 @@ class TestClickToChat(HttpCase):
         with self.assertRaises(UserError):
             wizard.action_open()
 
+    def test_local_number_gets_its_country_code(self):
+        self.env.company.country_id = self.env.ref('base.fr')
+        for typed, country, expected in (
+                ('034 12 345 67', 'base.mg', '261341234567'), ('06 12 34 56 78', 'base.fr', '33612345678'),
+                ('06 12 34 56 78', False, '33612345678'),  # the country of the company
+                ('00261 34 12 345 67', 'base.fr', '261341234567'), ('+261 34 12 345 67', 'base.fr', '261341234567')):
+            with self.subTest(typed=typed, country=country):
+                self.partner.write({'phone': typed, 'country_id': country and self.env.ref(country).id})
+                wizard = self._wizard(self.order)
+                self.assertTrue(wizard.phone.startswith('+' + expected[:2]) or typed.startswith('+'), 'the person sees who gets it')
+                self.assertEqual(urlparse(wizard.action_open()['url']).path, f'/{expected}')
+
+    def test_local_number_without_a_country_is_refused(self):
+        self.env.company.country_id = False
+        self.partner.write({'phone': '034 12 345 67', 'country_id': False})
+        wizard = self._wizard(self.order)
+        self.assertEqual(wizard.phone, '034 12 345 67')
+        with self.assertRaisesRegex(UserError, 'country code'):
+            wizard.action_open()
+        wizard.phone = '+261 34 12 345 67'
+        self.assertEqual(urlparse(wizard.action_open()['url']).path, '/261341234567')
+
     def test_button_on_quotation_in_browser(self):
         self.browser_js(
             f'/web#model=sale.order&id={self.order.id}&view_type=form',

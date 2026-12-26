@@ -1,6 +1,7 @@
 # © 2025 RazTech — License LGPL-3
 import base64
 import io
+import re
 import unicodedata
 
 from markupsafe import Markup
@@ -17,6 +18,19 @@ except ImportError:
 def _normalize(text):
     nfkd = unicodedata.normalize('NFKD', text or '')
     return ' '.join(''.join(c for c in nfkd if not unicodedata.combining(c)).lower().split())
+
+
+def _compact(text):
+    return re.sub(r'[\W_]', '', text or '').lower()
+
+
+def _vat_in(vat, haystack, packed):
+    """Whether this VAT number is printed in the text, however it is grouped: BE0477472701, BE 0477 472 701, BE0477.472.701.
+    packed: the text without spaces and signs, to rule most vendors out quickly."""
+    if len(vat) < 8 or vat not in packed:
+        return False
+    # The whole number, and not a part of a longer one: digits that only meet once the spaces are gone do not count
+    return bool(re.search(r'(?<![^\W_])' + r'[\s.\-/]{0,3}'.join(map(re.escape, vat)) + r'(?![^\W_])', haystack))
 
 
 class PdfBillWizard(models.TransientModel):
@@ -54,8 +68,11 @@ class PdfBillWizard(models.TransientModel):
 
     @staticmethod
     def _longest_in(haystack, partners):
-        best, best_len = partners.browse(), 0
+        best, best_len, packed = partners.browse(), 0, _compact(haystack)
         for partner in partners:
+            vat = _compact(partner.vat)
+            if len(vat) > best_len and _vat_in(vat, haystack, packed):
+                best, best_len = partner, len(vat)
             for value in (partner.name, partner.vat, partner.email):
                 key = _normalize(value)
                 if len(key) >= 4 and len(key) > best_len and key in haystack:
