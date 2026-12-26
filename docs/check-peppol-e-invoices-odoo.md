@@ -20,7 +20,7 @@ When the bill has no order:
 
 ## Let Odoo do it on arrival
 
-[PDF Vendor Bill Import](https://apps.odoo.com/apps/modules/19.0/smart_ocr_document_parser) does these checks when the e-invoice arrives, on the draft Odoo made:
+[Invoice, Quote, Order OCR](https://apps.odoo.com/apps/modules/19.0/smart_ocr_document_parser) does these checks when the e-invoice arrives, on the draft Odoo made:
 
 - **All right:** the bill is linked to its order, and ready to confirm.
 - **A difference:** the reason is written on the bill, and it cannot be confirmed before somebody looked at it.

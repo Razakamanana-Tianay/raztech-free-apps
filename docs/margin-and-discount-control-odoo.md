@@ -12,7 +12,7 @@ The margin is the untaxed price minus the cost, divided by the untaxed price. A 
 
 ## 2. See the weak ones at a glance
 
-[Sale Margin Insights](../rz_sale_margin_insights), free, LGPL-3, adds the margin to the list of quotations, in red below your target. On each line it shows the **lowest price** that still reaches it.
+[Sale Order Margin Report](../rz_sale_margin_insights), free, LGPL-3, adds the margin to the list of quotations, in red below your target. On each line it shows the **lowest price** that still reaches it.
 
 ![The lowest price on each line](../rz_sale_margin_insights/static/description/f_low.png)
 

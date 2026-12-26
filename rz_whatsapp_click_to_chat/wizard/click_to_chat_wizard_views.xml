@@ -19,7 +19,7 @@
                 <footer>
                     <button name="action_open" string="Open WhatsApp" type="object" class="btn-primary" icon="fa-whatsapp"/>
                     <button string="Cancel" special="cancel" class="btn-secondary"/>
-                    <a role="button" href="https://apps.odoo.com/apps/modules/19.0/auto_whatsapp_integration" target="_blank" class="btn btn-link ms-auto">Reply from Odoo: WhatsApp Cloud API Inbox</a>
+                    <a role="button" href="https://apps.odoo.com/apps/modules/19.0/auto_whatsapp_integration" target="_blank" class="btn btn-link ms-auto">Reply from Odoo: WhatsApp API Integration</a>
                 </footer>
             </form>
         </field>
