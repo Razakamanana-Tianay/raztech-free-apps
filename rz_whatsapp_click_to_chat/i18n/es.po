@@ -228,8 +228,8 @@ msgstr "Recordatorio por WhatsApp"
 
 #. module: rz_whatsapp_click_to_chat
 #: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
-msgid "Reply from Odoo: WhatsApp Cloud API Inbox"
-msgstr "Responda desde Odoo: WhatsApp Cloud API Inbox"
+msgid "Reply from Odoo: WhatsApp API Integration"
+msgstr "Responda desde Odoo: WhatsApp API Integration"
 
 #. module: rz_whatsapp_click_to_chat
 #: model:ir.model.fields,field_description:rz_whatsapp_click_to_chat.field_rz_wa_click_wizard__res_id

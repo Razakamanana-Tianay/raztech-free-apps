@@ -222,7 +222,7 @@ msgstr ""
 
 #. module: rz_whatsapp_click_to_chat
 #: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_click_wizard_form
-msgid "Reply from Odoo: WhatsApp Cloud API Inbox"
+msgid "Reply from Odoo: WhatsApp API Integration"
 msgstr ""
 
 #. module: rz_whatsapp_click_to_chat
