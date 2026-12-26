@@ -78,8 +78,8 @@ msgstr "Vide : une nouvelle facture fournisseur est créée."
 
 #. module: rz_pdf_bill_starter
 #: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form
-msgid "Fill the lines too: PDF Vendor Bill Import"
-msgstr "Remplir aussi les lignes : PDF Vendor Bill Import"
+msgid "Fill the lines too: Invoice, Quote, Order OCR"
+msgstr "Remplir aussi les lignes : Invoice, Quote, Order OCR"
 
 #. module: rz_pdf_bill_starter
 #: model_terms:ir.ui.view,arch_db:rz_pdf_bill_starter.rz_pdf_bill_wizard_form

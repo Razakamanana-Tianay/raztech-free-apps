@@ -1,7 +1,7 @@
 {
-    'name': 'Sale Margin Insights',
+    'name': 'Sale Order Margin Report',
     'version': '17.0.1.3.0',
-    'summary': 'See the margin of every quotation: a margin % column, red below your target, the lowest price you can offer on each line, a notice on low-margin quotations and a margin analysis by salesperson, customer and product.',
+    'summary': 'Sales margin of every quotation and sales order: a margin % column, red below your target, the lowest price you can offer on each line, a notice on low-margin quotations and a margin analysis by salesperson, customer and product.',
     'author': 'RazTech',
     'support': 'tianay.razakamanana.mu@gmail.com',
     'category': 'Sales/Sales',
