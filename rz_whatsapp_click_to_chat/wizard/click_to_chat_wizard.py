@@ -4,6 +4,11 @@ from urllib.parse import quote
 
 from markupsafe import Markup
 
+try:
+    import phonenumbers  # comes with most Odoo servers; without it, only the simple cases below are recognised
+except ImportError:
+    phonenumbers = None
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.misc import format_date, formatLang
@@ -11,6 +16,39 @@ from odoo.tools.misc import format_date, formatLang
 
 def _digits(number):
     return re.sub(r'\D', '', number or '')
+
+
+def _checked(text, region=None):
+    """'+261341234567' when this is a real number, else ''."""
+    try:
+        parsed = phonenumbers.parse(text, region)
+    except phonenumbers.NumberParseException:
+        return ''
+    return phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164) if phonenumbers.is_valid_number(parsed) else ''
+
+
+def international(number, country=None):
+    """A number as a person typed it -> '+261341234567'. '034 12 345 67' takes the code of `country`.
+    '' when the country code is missing and cannot be told: WhatsApp would open on nobody, or on a stranger."""
+    digits = _digits(number)
+    written = (number or '').lstrip(' (').startswith('+')
+    if not written and digits.startswith('00'):
+        digits, written = digits[2:], True
+    if len(digits) < 8:
+        return ''
+    if written:
+        return phonenumbers and _checked('+' + digits) or '+' + digits
+    region, code = (country.code, str(country.phone_code or '')) if country else (None, '')
+    if phonenumbers:
+        # 11 digits or more that make a real number hold their country code; fewer could be a number of any country
+        found = region and _checked(digits, region) or len(digits) >= 11 and _checked('+' + digits)
+        if found:
+            return found
+    if code and digits.startswith('0'):
+        return '+' + code + (digits if region in ('IT', 'SM', 'VA') else digits[1:])  # Italy keeps the zero
+    if code and len(digits) >= 11 and digits.startswith(code):
+        return '+' + digits
+    return ''
 
 
 class ClickToChatWizard(models.TransientModel):
@@ -35,14 +73,23 @@ class ClickToChatWizard(models.TransientModel):
         if not record:
             return res
         partner = record if model == 'res.partner' else record.partner_id
+        typed = (partner['mobile'] if 'mobile' in partner._fields else '') or partner.phone or ''
+        if not typed.strip().startswith('+'):  # shown with its country code: the person sees who will get the message
+            typed = international(typed, self._country(record, partner)) or typed
         res.update({
             'res_model': model,
             'res_id': record.id,
             'partner_id': partner.id,
-            'phone': (partner['mobile'] if 'mobile' in partner._fields else '') or partner.phone or '',
+            'phone': typed,
             'message': self._default_message(record, partner),
         })
         return res
+
+    @api.model
+    def _country(self, record, partner):
+        """Whose country code a number without one gets: the contact's, else the company's."""
+        company = record.company_id if 'company_id' in record._fields and record.company_id else self.env.company
+        return partner.country_id or partner.commercial_partner_id.country_id or company.country_id
 
     @api.model
     def _default_message(self, record, partner):
@@ -81,10 +128,10 @@ class ClickToChatWizard(models.TransientModel):
     def action_open(self):
         """Open WhatsApp (app or Web) on the customer's chat with the message ready to send."""
         self.ensure_one()
-        number = _digits(self.phone)
-        if len(number) < 8:
-            raise UserError(_("Enter the WhatsApp number with its country code, e.g. +33 6 12 34 56 78."))
         record = self.env[self.res_model].browse(self.res_id)
+        number = _digits(international(self.phone, self._country(record, self.partner_id)))
+        if not number:
+            raise UserError(_("Enter the WhatsApp number with its country code, e.g. +33 6 12 34 56 78."))
         records = record.rz_wa_late_with_it() if self.overdue and self.res_model == 'account.move' else record
         for record in records.filtered(lambda r: hasattr(r, 'message_post')):
             record.message_post(body=Markup('%s <b>+%s</b>') % (_('WhatsApp chat opened with'), number),
