@@ -20,7 +20,7 @@ Open an invoice and try to select a word with the mouse.
 ## The free way
 
 1. Install the Python library: `pip install pdfplumber` (on Odoo.sh, add it to `requirements.txt`).
-2. Install [PDF Vendor Bill Starter](../rz_pdf_bill_starter), free, LGPL-3.
+2. Install [PDF to Draft Vendor Bill](../rz_pdf_bill_starter), free, LGPL-3.
 3. Open **Invoicing > Vendors > Bills from PDFs** and choose one or several files. Each becomes a draft bill with its vendor, and the PDF stays next to it while you type.
 
 ![A draft bill next to its PDF](../rz_pdf_bill_starter/static/description/f_side.png)
@@ -42,7 +42,7 @@ Whatever tool you use, these six catch most mistakes:
 
 ![Bills without products, each with its expense account](img/expense-bills-without-product-odoo.png)
 
-[PDF Vendor Bill Import](https://apps.odoo.com/apps/modules/18.0/smart_ocr_document_parser) does these six by itself and stops only the bills that need you. A bill that comes before its goods waits, and is created on its own when they arrive. With its add-on [Scanned Invoice OCR](https://apps.odoo.com/apps/modules/18.0/smart_ocr_scan) it reads scans and photos too.
+[Invoice, Quote, Order OCR](https://apps.odoo.com/apps/modules/18.0/smart_ocr_document_parser) does these six by itself and stops only the bills that need you. A bill that comes before its goods waits, and is created on its own when they arrive. With its add-on [Scanned Invoice OCR](https://apps.odoo.com/apps/modules/18.0/smart_ocr_scan) it reads scans and photos too.
 
 ---
 [All free apps](../README.md)

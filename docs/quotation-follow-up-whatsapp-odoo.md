@@ -30,7 +30,7 @@ With ten open quotations you can do it by hand. With a hundred you need the What
 
 > Hello {{1}}, your quotation {{2}} of {{3}} is waiting for your answer. You can read it and accept it online, or write to us here with your questions.
 
-[WhatsApp Cloud API Inbox](https://apps.odoo.com/apps/modules/18.0/auto_whatsapp_integration) has this message ready, with a button to view and sign and a button to stop. It leaves out customers who have answered, signed, paid or asked to stop. To set up the connection yourself, see [how to connect WhatsApp to Odoo](connect-whatsapp-to-odoo.md).
+[WhatsApp API Integration](https://apps.odoo.com/apps/modules/18.0/auto_whatsapp_integration) has this message ready, with a button to view and sign and a button to stop. It leaves out customers who have answered, signed, paid or asked to stop. To set up the connection yourself, see [how to connect WhatsApp to Odoo](connect-whatsapp-to-odoo.md).
 
 ---
 [All free apps](../README.md)

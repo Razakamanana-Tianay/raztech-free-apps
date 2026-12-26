@@ -4,9 +4,9 @@ WhatsApp button, vendor bills from PDFs, and sale margins for Odoo Community and
 
 | Module | What it does | Going further |
 |---|---|---|
-| [`rz_whatsapp_click_to_chat`](rz_whatsapp_click_to_chat) | WhatsApp button on quotations, invoices and contacts: opens WhatsApp with a ready message and the document link. Overdue invoices on one list, on the phone too, with a reminder ready for each customer | [WhatsApp Cloud API Inbox](https://apps.odoo.com/apps/modules/18.0/auto_whatsapp_integration) |
+| [`rz_whatsapp_click_to_chat`](rz_whatsapp_click_to_chat) | WhatsApp button on quotations, invoices and contacts: opens WhatsApp with a ready message and the document link. Overdue invoices on one list, on the phone too, with a reminder ready for each customer | [WhatsApp API Integration](https://apps.odoo.com/apps/modules/18.0/auto_whatsapp_integration) |
 | [`rz_sale_margin_insights`](rz_sale_margin_insights) | Margin % column, lowest price that still reaches your target on each line, low-margin warning and margin analysis | [Margin Discount Approval](https://apps.odoo.com/apps/modules/18.0/sale_profit_guardian) |
-| [`rz_pdf_bill_starter`](rz_pdf_bill_starter) | Vendor found from the supplier PDF, PDF attached next to the bill; several PDFs at once, one draft bill each (needs `pdfplumber`) | [PDF Vendor Bill Import](https://apps.odoo.com/apps/modules/18.0/smart_ocr_document_parser) |
+| [`rz_pdf_bill_starter`](rz_pdf_bill_starter) | Vendor found from the supplier PDF, PDF attached next to the bill; several PDFs at once, one draft bill each (needs `pdfplumber`) | [Invoice, Quote, Order OCR](https://apps.odoo.com/apps/modules/18.0/smart_ocr_document_parser) |
 
 Languages: English, French, Spanish, Portuguese, Arabic.
 

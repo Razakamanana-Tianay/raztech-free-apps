@@ -76,7 +76,7 @@ The [rules of WhatsApp](https://whatsappbusiness.com/policy) ask every business 
 - **A customer writes and I see no number.** WhatsApp lets people hide their number behind a username. Your module must accept messages without a phone number.
 - **An old version of the API.** Meta removes each version after a while. Check which one your module uses.
 
-Odoo Enterprise has its own WhatsApp app. On Community, or if you want orders read in the messages, quotations signed and paid from the chat, reminders that go out alone and a shared team inbox, there is [WhatsApp Cloud API Inbox](https://apps.odoo.com/apps/modules/18.0/auto_whatsapp_integration) (paid once, no broker).
+Odoo Enterprise has its own WhatsApp app. On Community, or if you want orders read in the messages, quotations signed and paid from the chat, reminders that go out alone and a shared team inbox, there is [WhatsApp API Integration](https://apps.odoo.com/apps/modules/18.0/auto_whatsapp_integration) (paid once, no broker).
 
 ---
 Next: [follow up quotations without an answer](quotation-follow-up-whatsapp-odoo.md) · [remind customers of overdue invoices on WhatsApp](overdue-invoice-reminder-whatsapp-odoo.md) · [All free apps](../README.md)
