@@ -8,7 +8,7 @@ WhatsApp button, vendor bills from PDFs, and sale margins for Odoo Community and
 | [`rz_sale_margin_insights`](rz_sale_margin_insights) | Margin % column, lowest price that still reaches your target on each line, low-margin warning and margin analysis | [Margin Discount Approval](https://apps.odoo.com/apps/modules/20.0/sale_profit_guardian) |
 | [`rz_pdf_bill_starter`](rz_pdf_bill_starter) | Vendor found from the supplier PDF, PDF attached next to the bill; several PDFs at once, one draft bill each (needs `pdfplumber`) | [Invoice, Quote, Order OCR](https://apps.odoo.com/apps/modules/20.0/smart_ocr_document_parser) |
 
-Languages: English, French, Spanish, Portuguese, Arabic.
+Languages: English, French, Spanish, Portuguese, Arabic, German, Italian, Dutch.
 
 ![Overdue invoices with a WhatsApp reminder](rz_whatsapp_click_to_chat/static/description/f_overdue.png)
 
