@@ -33,6 +33,16 @@ def _vat_in(vat, haystack, packed):
     return bool(re.search(r'(?<![^\W_])' + r'[\s.\-/]{0,3}'.join(map(re.escape, vat)) + r'(?![^\W_])', haystack))
 
 
+# Words that are printed on any invoice: a vendor with such a name is only found by its VAT number or e-mail
+EVERYDAY = set("""total facture invoice bill date page client customer order commande price prix rechnung factura fattura factuur montant amount
+number numero gesamt kunde cliente totale importe service services transport livraison delivery france paris bank banque""".split())
+
+
+def _named(key, haystack):
+    """Whether this name or e-mail is in the text as whole words: "Arts" is not in "parts"."""
+    return bool(re.search(r'(?<!\w)' + re.escape(key) + r'(?!\w)', haystack))
+
+
 class PdfBillWizard(models.TransientModel):
     _name = 'rz.pdf.bill.wizard'
     _description = 'Start a vendor bill from a PDF'
@@ -75,7 +85,7 @@ class PdfBillWizard(models.TransientModel):
                 best, best_len = partner, len(vat)
             for value in (partner.name, partner.vat, partner.email):
                 key = _normalize(value)
-                if len(key) >= 4 and len(key) > best_len and key in haystack:
+                if len(key) >= 4 and len(key) > best_len and key not in EVERYDAY and key in haystack and _named(key, haystack):
                     best, best_len = partner, len(key)
         return best
 

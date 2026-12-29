@@ -81,7 +81,7 @@ class ClickToChatWizard(models.TransientModel):
             'res_id': record.id,
             'partner_id': partner.id,
             'phone': typed,
-            'message': self._default_message(record, partner),
+            'message': self._in_language_of(partner)._default_message(record, partner),
         })
         return res
 
@@ -92,13 +92,19 @@ class ClickToChatWizard(models.TransientModel):
         return partner.country_id or partner.commercial_partner_id.country_id or company.country_id
 
     @api.model
+    def _in_language_of(self, partner):
+        """The customer reads the message: their language, not the one of the person who sends it."""
+        lang = partner.lang or partner.commercial_partner_id.lang
+        return self.with_context(lang=lang) if lang else self
+
+    @api.model
     def _default_message(self, record, partner):
         company = self.env.company.name
         hello = _('Hello %s,', partner.name) if partner.name else _('Hello,')
         if record._name == 'res.partner':
             return f"{hello}\n\n\n{company}"
         link = record.get_base_url() + record.get_portal_url()
-        amount = f"{record.amount_total:,.2f} {record.currency_id.name}"
+        amount = formatLang(self.env, record.amount_total, currency_obj=record.currency_id)
         if record._name == 'sale.order':
             body = _('Here is your quotation %(name)s (%(amount)s):', name=record.name, amount=amount)
         elif self.env.context.get('rz_wa_overdue') and record.payment_state in ('not_paid', 'partial'):
