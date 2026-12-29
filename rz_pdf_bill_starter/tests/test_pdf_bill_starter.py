@@ -44,6 +44,17 @@ class TestPdfBillStarter(HttpCase):
         self.assertEqual(self.bill.message_main_attachment_id.name, 'nw-2041.pdf')
         self.assertFalse(self.bill.invoice_line_ids, 'lines are the premium app')
 
+    def test_a_vendor_named_like_a_word_of_every_invoice(self):
+        total, arts = self.env['res.partner'].create([
+            {'name': 'Total', 'is_company': True, 'vat': 'FR40303265045'}, {'name': 'Arts', 'is_company': True}])
+        with self.assertRaises(UserError):
+            self._apply(['Somebody Else', 'Spare parts', 'Total 120.00'])
+        self.assertFalse(self.bill.partner_id)
+        self._apply(['Arts, Main Street 4', 'Total 120.00'])
+        self.assertEqual(self.bill.partner_id, arts)
+        self._apply(['Total', 'VAT FR40 303 265 045', 'Total 120.00'])
+        self.assertEqual(self.bill.partner_id, total, 'its VAT number says it')
+
     def test_menu_creates_the_bill(self):
         wizard = self.env['rz.pdf.bill.wizard'].create({'pdf': make_pdf(['Nordwood Supplies', 'Invoice 7'])})
         action = wizard.action_apply()
