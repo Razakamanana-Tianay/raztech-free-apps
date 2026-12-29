@@ -25,6 +25,15 @@ class TestClickToChat(HttpCase):
         Wizard = self.env['rz.wa.click.wizard'].with_context(active_model=record._name, active_id=record.id)
         return Wizard.create({})
 
+    def test_message_in_the_language_of_the_customer(self):
+        self.env['res.lang']._activate_lang('fr_FR')
+        self.env['ir.module.module'].search([('name', '=', 'rz_whatsapp_click_to_chat')])._update_translations(['fr_FR'])
+        self.partner.lang = 'fr_FR'
+        self.order.order_line.price_unit = 1234.5
+        message = self._wizard(self.order).message
+        self.assertIn('Voici votre devis', message)
+        self.assertRegex(message, r'\d.?\d{3},\d\d', 'the amount is written the French way too')
+
     def test_quotation_message_and_link(self):
         wizard = self._wizard(self.order)
         self.assertEqual(wizard.phone, '+44 7700 900 123')
