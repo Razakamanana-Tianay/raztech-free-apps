@@ -100,6 +100,11 @@ class TestPdfBillStarter(HttpCase):
         self._apply(['Invoice', 'VAT BE0477472701'])
         self.assertEqual(self.bill.partner_id, self.supplier)
 
+    def test_the_vat_number_beats_a_longer_name(self):
+        self.env['res.partner'].create({'name': 'Banque Internationale du Grand Commerce', 'is_company': True})
+        self._apply(['INVOICE 9', 'VAT BE0477472701', 'Pay to: Banque Internationale du Grand Commerce'])
+        self.assertEqual(self.bill.partner_id, self.supplier)
+
     def test_found_by_vat_printed_in_groups(self):
         for printed in ('BE 0477 472 701', 'BE0477.472.701', 'BE 0477-472-701', 'TVA : be 0477 472 701 - RPM Bruxelles'):
             with self.subTest(printed=printed):
