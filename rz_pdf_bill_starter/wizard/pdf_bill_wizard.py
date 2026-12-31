@@ -66,7 +66,7 @@ class PdfBillWizard(models.TransientModel):
         return text
 
     def _find_supplier(self, text):
-        """Longest vendor name, VAT or e-mail found in the text; never your own companies."""
+        """The vendor whose VAT number is printed, else the longest name or e-mail found; never your own companies."""
         Partner = self.env['res.partner']
         haystack = _normalize(text)
         others = [('id', 'not in', self.env['res.company'].sudo().search([]).partner_id.ids)]
@@ -78,12 +78,13 @@ class PdfBillWizard(models.TransientModel):
 
     @staticmethod
     def _longest_in(haystack, partners):
-        best, best_len, packed = partners.browse(), 0, _compact(haystack)
+        packed = _compact(haystack)
+        by_vat = partners.filtered(lambda p: p.vat and _vat_in(_compact(p.vat), haystack, packed))
+        if by_vat:  # the bank or the carrier may be printed too, with a longer name: the VAT number decides
+            partners = by_vat
+        best, best_len = by_vat[:1], 0
         for partner in partners:
-            vat = _compact(partner.vat)
-            if len(vat) > best_len and _vat_in(vat, haystack, packed):
-                best, best_len = partner, len(vat)
-            for value in (partner.name, partner.vat, partner.email):
+            for value in (partner.name, partner.email):
                 key = _normalize(value)
                 if len(key) >= 4 and len(key) > best_len and key not in EVERYDAY and key in haystack and _named(key, haystack):
                     best, best_len = partner, len(key)

@@ -49,7 +49,11 @@ class TestClickToChat(HttpCase):
         self.order.action_confirm()
         invoice = self.order._create_invoices()
         invoice.action_post()
-        self.assertIn(invoice.name, self._wizard(invoice).message)
+        self.assertIn(f'your invoice {invoice.name}', self._wizard(invoice).message)
+        self.assertIn(f'your order {self.order.name}', self._wizard(self.order).message)
+        credit_note = invoice._reverse_moves()
+        credit_note.action_post()
+        self.assertIn(f'your credit note {credit_note.name}', self._wizard(credit_note).message)
         self.assertTrue(self._wizard(self.partner).message.startswith('Hello Sarah Collins'))
 
     def _invoice(self, due, partner=None, post=True):
