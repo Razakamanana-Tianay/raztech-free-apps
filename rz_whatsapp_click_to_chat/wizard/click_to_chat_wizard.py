@@ -105,10 +105,14 @@ class ClickToChatWizard(models.TransientModel):
             return f"{hello}\n\n\n{company}"
         link = record.get_base_url() + record.get_portal_url()
         amount = formatLang(self.env, record.amount_total, currency_obj=record.currency_id)
-        if record._name == 'sale.order':
+        if record._name == 'sale.order' and record.state not in ('draft', 'sent'):
+            body = _('Here is your order %(name)s (%(amount)s):', name=record.name, amount=amount)
+        elif record._name == 'sale.order':
             body = _('Here is your quotation %(name)s (%(amount)s):', name=record.name, amount=amount)
         elif self.env.context.get('rz_wa_overdue') and record.payment_state in ('not_paid', 'partial'):
             return self._overdue_message(record, partner, hello, company)
+        elif record.move_type == 'out_refund':
+            body = _('Here is your credit note %(name)s (%(amount)s):', name=record.name or '', amount=amount)
         else:
             body = _('Here is your invoice %(name)s (%(amount)s):', name=record.name or '', amount=amount)
         return f"{hello}\n\n{body}\n{link}\n\n{company}"

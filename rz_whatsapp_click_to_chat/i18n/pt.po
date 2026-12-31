@@ -289,3 +289,17 @@ msgstr "Com o indicativo do país, p. ex. +33 6 12 34 56 78."
 #: model_terms:ir.ui.view,arch_db:rz_whatsapp_click_to_chat.rz_wa_overdue_kanban
 msgid "days late"
 msgstr "dias de atraso"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+#, python-format
+msgid "Here is your order %(name)s (%(amount)s):"
+msgstr "Aqui está o seu pedido %(name)s (%(amount)s):"
+
+#. module: rz_whatsapp_click_to_chat
+#. odoo-python
+#: code:addons/rz_whatsapp_click_to_chat/wizard/click_to_chat_wizard.py:0
+#, python-format
+msgid "Here is your credit note %(name)s (%(amount)s):"
+msgstr "Aqui está a sua nota de crédito %(name)s (%(amount)s):"
